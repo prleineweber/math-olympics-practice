@@ -335,8 +335,8 @@
     <h2>Welcome!</h2>
     <p>Enter a username to save your progress on this device, or continue as a guest.</p>
     <input type="text" id="usernameInput" placeholder="Type a username (letters & numbers)" style="width:100%; margin:0.5rem 0;">
-    <button class="primary" id="saveUsername" type="button" style="width:100%;">Continue with Username</button>
-    <button class="primary" id="useGuest" type="button" style="width:100%; background:#888; margin-top:0.5rem;">Continue as Guest</button>
+    <button class="primary" id="saveUsername" type="button" style="width:100%;" onclick="handleSaveUsername(event)">Continue with Username</button>
+    <button class="primary" id="useGuest" type="button" style="width:100%; background:#888; margin-top:0.5rem;" onclick="handleUseGuest(event)">Continue as Guest</button>
     <p style="font-size:0.85rem; color:#666; margin-top:1rem;">To move progress to another device, use Export / Import on the Practice Exam page.</p>
   </div>
 </div>
@@ -347,6 +347,30 @@
 </footer>
 
 <script>
+
+function handleSaveUsername(e) {
+  if (e) e.preventDefault();
+  const input = document.getElementById("usernameInput");
+  const name = (input ? input.value : "").trim().replace(/[^a-zA-Z0-9]/g, "");
+  if (name.length < 2) {
+    alert("Please enter at least 2 letters or numbers.");
+    return;
+  }
+  currentUser = name.toLowerCase();
+  localStorage.setItem("mathOlympicsUser", currentUser);
+  const modal = document.getElementById("usernameModal");
+  if (modal) modal.classList.remove("open");
+  if (typeof loadProgress === "function") loadProgress();
+}
+function handleUseGuest(e) {
+  if (e) e.preventDefault();
+  currentUser = "guest";
+  localStorage.setItem("mathOlympicsUser", "guest");
+  const modal = document.getElementById("usernameModal");
+  if (modal) modal.classList.remove("open");
+  if (typeof loadProgress === "function") loadProgress();
+}
+
 function setCookie(name, value, days = 365) {
   const d = new Date();
   d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
@@ -629,7 +653,7 @@ let timeLeft = 480;
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
-  const category = document.getElementById("categorySelect").value);
+  const category = document.getElementById("categorySelect").value;
   currentQuestions = category === "computation"
     ? generateComputation(grade, progress.level)
     : generateReasoning(grade, progress.level);
@@ -897,3 +921,4 @@ if (savedUser && savedUser !== "guest") {
 </script>
 </body>
 </html>
+

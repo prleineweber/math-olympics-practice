@@ -380,7 +380,7 @@ const charStages = [
   { min: 21, max: 25, name: "Warrior", male: "⚔️", female: "⚔️" },
   { min: 26, max: 30, name: "Superhero", male: "🦸", female: "🦸" }
 ];
-const pets = ["🐶", "🐱", "🐢", "🦜"];
+const pets = [];
 
 function getStageForLevel(level) {
   for (const s of charStages) {
@@ -393,9 +393,12 @@ function getCharacterEmoji(level) {
   return gender === "female" ? stage.female : stage.male;
 }
 function getPetsForLevel(level) {
-  if (level <= 30) return "";
-  const extra = Math.floor((level - 30) / 5);
-  return pets.slice(0, Math.min(extra + 1, pets.length)).join(" ");
+  let result = "";
+  if (level >= 35) result += "🐱 ";
+  if (level >= 40) result += "🐶 ";
+  if (level >= 45) result += "🦕 ";
+  if (level >= 50) result += "🎉";
+  return result.trim();
 }
 
 function getStorageKey() { return "mathOlympics_" + currentUser; }

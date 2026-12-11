@@ -200,6 +200,10 @@
       </div>
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="progress-label" id="progressLabel">Level 1 (Baby)</div>
+      <div style="display:flex;align-items:center;gap:1rem;margin:0.5rem 0 1rem;">
+        <button class="primary" id="customizeBtn" style="background:#6c5ce7;">Customize Study Space</button>
+        <span id="pointsDisplay" style="font-weight:bold;color:#2ecc71;">Points to Spend: 0</span>
+      </div>
       <label for="gradeSelect">Grade Level</label>
       <select id="gradeSelect">
         <option value="3">Grade 3</option>
@@ -349,24 +353,24 @@ const mcsSvg = `<svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://
 
 const roomStages = [
   { id: "empty", name: "Empty Room", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-00-empty.jpg" },
-  { id: "desk", name: "Study Desk", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-01-desk.jpg", price: 15 },
-  { id: "chair", name: "Desk Chair", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-02-chair.jpg", price: 15 },
-  { id: "bed", name: "Cozy Bed", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-03-bed.jpg", price: 15 },
-  { id: "lamp", name: "Desk Lamp", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-04-lamp.jpg", price: 15 },
-  { id: "poster1", name: "Mansfield Christian Poster", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-05-poster1.jpg", price: 15 },
-  { id: "poster2", name: "Batman Poster", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-06-poster2.jpg", price: 120 },
-  { id: "poster3", name: "Soccer Poster", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-07-poster3.jpg", price: 150 },
-  { id: "ball1", name: "Soccer Ball", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-08-ball1.jpg", price: 180 },
-  { id: "ball2", name: "Football", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-09-ball2.jpg", price: 200 },
-  { id: "ball3", name: "Basketball", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-10-ball3.jpg", price: 210 },
-  { id: "bear", name: "Teddy Bear", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-11-bear.jpg?v=3", price: 400 },
-  { id: "squish", name: "Squishmallow", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-12-squish.jpg", price: 500 },
-  { id: "dino", name: "Dino Plush", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-13-dino.jpg?v=2", price: 600 },
-  { id: "lights", name: "LED Lights", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-14-lights.jpg?v=2", price: 700 },
-  { id: "switch", name: "Gaming Console", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-15-switch.jpg?v=2", price: 800 },
-  { id: "dog", name: "Dog", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-16-dog.jpg?v=2", price: 900 },
-  { id: "cat", name: "Cat", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-17-cat.jpg?v=3", price: 1000 },
-  { id: "computer", name: "Computer", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-18-computer.jpg?v=3", price: 1100 },
+  { id: "desk", name: "Study Desk", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-01-desk.jpg", price: 50 },
+  { id: "chair", name: "Desk Chair", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-02-chair.jpg", price: 50 },
+  { id: "bed", name: "Cozy Bed", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-03-bed.jpg", price: 100 },
+  { id: "lamp", name: "Desk Lamp", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-04-lamp.jpg", price: 200 },
+  { id: "poster1", name: "Mansfield Christian Poster", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-05-poster1.jpg", price: 300 },
+  { id: "poster2", name: "Batman Poster", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-06-poster2.jpg", price: 400 },
+  { id: "poster3", name: "Soccer Poster", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-07-poster3.jpg", price: 500 },
+  { id: "ball1", name: "Soccer Ball", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-08-ball1.jpg", price: 600 },
+  { id: "ball2", name: "Football", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-09-ball2.jpg", price: 700 },
+  { id: "ball3", name: "Basketball", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-10-ball3.jpg", price: 800 },
+  { id: "bear", name: "Teddy Bear", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-11-bear.jpg?v=3", price: 900 },
+  { id: "squish", name: "Squishmallow", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-12-squish.jpg", price: 1000 },
+  { id: "dino", name: "Dino Plush", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-13-dino.jpg?v=2", price: 1100 },
+  { id: "lights", name: "LED Lights", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-14-lights.jpg?v=2", price: 1200 },
+  { id: "switch", name: "Gaming Console", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-15-switch.jpg?v=2", price: 1300 },
+  { id: "dog", name: "Dog", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-16-dog.jpg?v=2", price: 1400 },
+  { id: "cat", name: "Cat", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-17-cat.jpg?v=3", price: 1500 },
+  { id: "computer", name: "Computer", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-18-computer.jpg?v=3", price: 1600 },
   { id: "smith", name: "Dr. Smith", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/stage-19-smith.jpg?v=2", price: 2500 }
 ];
 let roomStage = 0;
@@ -879,6 +883,12 @@ document.getElementById("closeX").addEventListener("click", () => {
 });
 
 document.getElementById("beginBtn").addEventListener("click", startExam);
+document.getElementById("customizeBtn").addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+  document.querySelector('[data-tab="study"]').classList.add("active");
+  document.getElementById("study").classList.add("active");
+});
 document.getElementById("submitBtn").addEventListener("click", submitExam);
 document.getElementById("retryBtn").addEventListener("click", () => {
   document.getElementById("resultsCard").classList.add("hidden");

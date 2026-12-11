@@ -14,6 +14,8 @@
     --text: #2c3e50;
     --border: #dce4ec;
     --fun: #ffe66d;
+    --correct: #2ecc71;
+    --wrong: #e74c3c;
   }
   * { box-sizing: border-box; }
   body {
@@ -87,6 +89,27 @@
   }
   .progress-label { font-size: 0.9rem; text-align: center; margin-top: 0.3rem; color: #555; }
   .timer { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-align: center; margin: 1rem 0; }
+  .status-bar {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .status-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: white;
+  }
+  .status-dot.correct { background: var(--correct); }
+  .status-dot.wrong { background: var(--wrong); }
   .question {
     margin: 1rem 0;
     padding: 1rem;
@@ -96,61 +119,110 @@
   }
   .question-num { font-weight: bold; color: var(--primary); }
   .answer-input { margin-top: 0.5rem; width: 200px; }
+  .feedback { margin-top: 0.4rem; font-weight: 600; }
   .results { text-align: center; }
   .score-big { font-size: 2.4rem; color: var(--primary); margin: 0.5rem 0; }
   .correct { color: #2e7d32; }
   .incorrect { color: #c62828; }
   footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #666; }
 
-  /* Study Space */
+  /* 3D-style cartoon room (Phineas & Ferb vibe) */
   #studySpace { display: none; }
+  .room-container {
+    perspective: 800px;
+    width: 100%;
+    max-width: 720px;
+    height: 420px;
+    margin: 1rem auto;
+  }
   .room {
     position: relative;
     width: 100%;
-    max-width: 700px;
-    height: 380px;
-    margin: 1rem auto;
-    background: linear-gradient(#a8d8ea, #c9e9f6);
-    border-radius: 16px;
-    overflow: hidden;
-    border: 4px solid #8ecae6;
-    box-shadow: inset 0 -80px 40px rgba(0,0,0,0.05);
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(12deg) rotateY(-8deg);
+  }
+  .wall {
+    position: absolute;
+    background: #f7e8c9;
+    border: 4px solid #e0c9a0;
+  }
+  .back-wall {
+    width: 100%;
+    height: 70%;
+    top: 0;
+    left: 0;
+    transform: translateZ(-180px);
+    background: linear-gradient(#ffeaa7, #fdcb6e);
+  }
+  .left-wall {
+    width: 180px;
+    height: 70%;
+    top: 0;
+    left: 0;
+    transform: rotateY(90deg) translateZ(0);
+    background: #f5d9a8;
   }
   .floor {
     position: absolute;
-    bottom: 0;
     width: 100%;
-    height: 100px;
-    background: #d4a574;
-    border-top: 6px solid #b8895a;
+    height: 180px;
+    bottom: 0;
+    background: #c9a66b;
+    transform: rotateX(90deg) translateZ(0);
+    background-image: repeating-linear-gradient(90deg, #c9a66b, #c9a66b 40px, #b8955c 40px, #b8955c 42px);
   }
-  .window {
+  .window-frame {
     position: absolute;
-    top: 40px;
-    right: 50px;
-    width: 120px;
-    height: 100px;
-    background: #87ceeb;
-    border: 8px solid #5a9bd4;
+    top: 50px;
+    right: 60px;
+    width: 140px;
+    height: 110px;
+    background: #5d6d7e;
     border-radius: 8px;
+    transform: translateZ(2px);
+    overflow: hidden;
   }
-  .window::after {
-    content: "";
+  .window-view {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#87ceeb, #98d8e8 40%, #7ec850 40%, #6ab04c);
+    position: relative;
+  }
+  .window-view::before {
+    content: "☀️";
     position: absolute;
-    top: 50%; left: 0; right: 0;
-    height: 4px;
-    background: #5a9bd4;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+  }
+  .window-view::after {
+    content: "🌳";
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    font-size: 1.6rem;
   }
   .item {
     position: absolute;
-    font-size: 2.5rem;
-    transition: all 0.3s;
+    font-size: 2.8rem;
+    transform: translateZ(20px);
+    filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.2));
   }
-  .desk { bottom: 90px; left: 80px; font-size: 3.5rem; }
-  .chair { bottom: 70px; left: 140px; font-size: 2.8rem; }
-  .bed { bottom: 80px; right: 40px; font-size: 3.2rem; }
-  .lamp { bottom: 160px; left: 40px; font-size: 2.2rem; }
-  .poster { top: 50px; left: 40px; font-size: 2rem; background: white; padding: 8px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .desk { bottom: 110px; left: 90px; }
+  .chair { bottom: 90px; left: 150px; }
+  .bed { bottom: 100px; right: 50px; }
+  .lamp { bottom: 170px; left: 50px; }
+  .poster {
+    top: 60px;
+    left: 50px;
+    font-size: 2.2rem;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    border: 3px solid #333;
+    box-shadow: 3px 3px 0 #333;
+  }
   .store-btn {
     background: var(--fun);
     color: #333;
@@ -197,6 +269,7 @@
     font-weight: 600;
   }
   .store-item button:disabled { background: #ccc; cursor: not-allowed; }
+  .review-item { margin: 0.8rem 0; padding: 0.8rem; background: #fff8f0; border-radius: 10px; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -210,11 +283,10 @@
 </header>
 
 <div class="container">
-  <!-- Practice Exam Tab -->
   <div id="examTab">
     <div id="setupCard" class="card">
       <h2>Begin Practice Exam</h2>
-      <p>Choose your grade and category. Questions match the style of the ACSI Math Olympics (Computation & Reasoning) for grades 3–8.</p>
+      <p>Choose your grade and category. 10 questions each time — perfect for a quick practice session!</p>
       <label for="gradeSelect">Grade Level</label>
       <select id="gradeSelect">
         <option value="3">Grade 3</option>
@@ -236,7 +308,8 @@
     </div>
 
     <div id="examCard" class="card hidden">
-      <div class="timer" id="timer">12:00</div>
+      <div class="timer" id="timer">8:00</div>
+      <div class="status-bar" id="statusBar"></div>
       <div id="questionsContainer"></div>
       <button class="primary" id="submitBtn">Submit Exam</button>
     </div>
@@ -244,7 +317,7 @@
     <div id="resultsCard" class="card hidden">
       <div class="results">
         <h2>Exam Results</h2>
-        <div class="score-big" id="scoreDisplay">0 / 20</div>
+        <div class="score-big" id="scoreDisplay">0 / 10</div>
         <p id="pointsEarned"></p>
         <p id="levelUpMsg"></p>
         <div id="reviewContainer" style="text-align:left; margin-top:1rem;"></div>
@@ -253,19 +326,22 @@
     </div>
   </div>
 
-  <!-- Study Space Tab -->
   <div id="studySpace">
     <div class="card">
       <h2>My Study Space</h2>
-      <p>Decorate your room! Answer questions in the practice exams to earn points for the store.</p>
-      <div class="room" id="room">
-        <div class="window"></div>
-        <div class="floor"></div>
-        <div class="item desk" id="deskItem" style="display:none;">🪑</div>
-        <div class="item chair" id="chairItem" style="display:none;">🪑</div>
-        <div class="item bed" id="bedItem" style="display:none;">🛏️</div>
-        <div class="item lamp" id="lampItem" style="display:none;">💡</div>
-        <div class="item poster" id="posterItem" style="display:none;">🖼️</div>
+      <p>Decorate your room! Answer questions to earn points for the store.</p>
+      <div class="room-container">
+        <div class="room" id="room">
+          <div class="wall back-wall"></div>
+          <div class="wall left-wall"></div>
+          <div class="floor"></div>
+          <div class="window-frame"><div class="window-view"></div></div>
+          <div class="item desk" id="deskItem" style="display:none;">🪑</div>
+          <div class="item chair" id="chairItem" style="display:none;">🪑</div>
+          <div class="item bed" id="bedItem" style="display:none;">🛏️</div>
+          <div class="item lamp" id="lampItem" style="display:none;">💡</div>
+          <div class="item poster" id="posterItem" style="display:none;">🖼️</div>
+        </div>
       </div>
       <div style="text-align:center; margin-top:1rem;">
         <button class="store-btn" id="openStore">🛍️ Open Store</button>
@@ -277,7 +353,6 @@
   </div>
 </div>
 
-<!-- Store Modal -->
 <div class="modal" id="storeModal">
   <div class="modal-content">
     <h2>Study Space Store</h2>
@@ -351,8 +426,10 @@ function updateProgressDisplay() {
   const label = `Level ${progress.level} · Keep going!`;
   document.getElementById("progressBar").style.width = pct + "%";
   document.getElementById("progressLabel").textContent = label;
-  document.getElementById("studyProgressBar").style.width = pct + "%";
-  document.getElementById("studyProgressLabel").textContent = label;
+  const sBar = document.getElementById("studyProgressBar");
+  if (sBar) sBar.style.width = pct + "%";
+  const sLabel = document.getElementById("studyProgressLabel");
+  if (sLabel) sLabel.textContent = label;
 }
 
 function renderRoom() {
@@ -361,18 +438,15 @@ function renderRoom() {
   const bed = document.getElementById("bedItem");
   const lamp = document.getElementById("lampItem");
   const poster = document.getElementById("posterItem");
+  if (!desk) return;
 
   desk.style.display = inventory.desk ? "block" : "none";
   if (inventory.desk) desk.textContent = inventory.desk;
-
   chair.style.display = inventory.chair ? "block" : "none";
   if (inventory.chair) chair.textContent = inventory.chair;
-
   bed.style.display = inventory.bed ? "block" : "none";
   if (inventory.bed) bed.textContent = inventory.bed;
-
   lamp.style.display = inventory.lamp ? "block" : "none";
-
   poster.style.display = inventory.poster ? "block" : "none";
   if (inventory.poster) poster.textContent = inventory.poster;
 }
@@ -419,7 +493,7 @@ function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
 function generateComputation(grade, level) {
   const difficulty = grade + level - 1;
   const q = [];
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 10; i++) {
     const type = randInt(1, 4);
     let problem = "", answer = 0;
     if (type === 1) {
@@ -455,7 +529,7 @@ function generateComputation(grade, level) {
 function generateReasoning(grade, level) {
   const difficulty = grade + level - 1;
   const q = [];
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 10; i++) {
     const type = randInt(1, 4);
     let text = "", answer = "";
     if (type === 1) {
@@ -488,7 +562,8 @@ function generateReasoning(grade, level) {
 
 let currentQuestions = [];
 let timerInterval = null;
-let timeLeft = 720;
+let timeLeft = 480;
+let answeredStatus = [];
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
@@ -496,6 +571,17 @@ function startExam() {
   currentQuestions = category === "computation"
     ? generateComputation(grade, progress.level)
     : generateReasoning(grade, progress.level);
+
+  answeredStatus = new Array(10).fill(null);
+  const statusBar = document.getElementById("statusBar");
+  statusBar.innerHTML = "";
+  for (let i = 0; i < 10; i++) {
+    const dot = document.createElement("div");
+    dot.className = "status-dot";
+    dot.id = "dot-" + i;
+    dot.textContent = i + 1;
+    statusBar.appendChild(dot);
+  }
 
   const container = document.getElementById("questionsContainer");
   container.innerHTML = "";
@@ -506,15 +592,21 @@ function startExam() {
       <div class="question-num">Question ${idx + 1}</div>
       <div>${q.text}</div>
       <input type="text" class="answer-input" data-index="${idx}" placeholder="Your answer">
+      <div class="feedback" id="fb-${idx}"></div>
     `;
     container.appendChild(div);
+  });
+
+  document.querySelectorAll(".answer-input").forEach(input => {
+    input.addEventListener("change", () => checkAnswer(input));
+    input.addEventListener("blur", () => checkAnswer(input));
   });
 
   document.getElementById("setupCard").classList.add("hidden");
   document.getElementById("examCard").classList.remove("hidden");
   document.getElementById("resultsCard").classList.add("hidden");
 
-  timeLeft = 720;
+  timeLeft = 480;
   updateTimer();
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(() => {
@@ -522,6 +614,30 @@ function startExam() {
     updateTimer();
     if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(); }
   }, 1000);
+}
+
+function checkAnswer(input) {
+  const idx = parseInt(input.dataset.index);
+  const userAns = input.value.trim().replace(/\s/g, "");
+  const correctAns = currentQuestions[idx].answer;
+  const isCorrect = userAns !== "" && userAns === correctAns;
+  const fb = document.getElementById("fb-" + idx);
+  const dot = document.getElementById("dot-" + idx);
+  if (userAns === "") {
+    fb.textContent = "";
+    dot.className = "status-dot";
+    answeredStatus[idx] = null;
+    return;
+  }
+  if (isCorrect) {
+    fb.innerHTML = '<span class="correct">✓ Correct!</span>';
+    dot.className = "status-dot correct";
+    answeredStatus[idx] = true;
+  } else {
+    fb.innerHTML = '<span class="incorrect">✗ Not quite — correct answer is ' + correctAns + '</span>';
+    dot.className = "status-dot wrong";
+    answeredStatus[idx] = false;
+  }
 }
 
 function updateTimer() {
@@ -534,33 +650,35 @@ function submitExam() {
   if (timerInterval) clearInterval(timerInterval);
   let correct = 0;
   let answered = 0;
-  const inputs = document.querySelectorAll(".answer-input");
   const review = document.getElementById("reviewContainer");
-  review.innerHTML = "<h3>Review</h3>";
+  review.innerHTML = "<h3>Review Your Mistakes</h3><p>Check the box after you review a wrong answer to earn the points back!</p>";
 
-  inputs.forEach(input => {
-    const idx = parseInt(input.dataset.index);
-    const userAns = input.value.trim().replace(/\s/g, "");
-    const correctAns = currentQuestions[idx].answer;
-    const isCorrect = userAns === correctAns;
+  currentQuestions.forEach((q, idx) => {
+    const input = document.querySelector(`.answer-input[data-index="${idx}"]`);
+    const userAns = input ? input.value.trim().replace(/\s/g, "") : "";
+    const isCorrect = userAns === q.answer;
     if (userAns !== "") answered++;
     if (isCorrect) correct++;
-    const p = document.createElement("p");
-    p.innerHTML = `<strong>Q${idx+1}:</strong> ${currentQuestions[idx].text}<br>
-      Your answer: ${userAns || "(blank)"} &nbsp;|&nbsp; Correct: ${correctAns}
-      <span class="${isCorrect ? "correct" : "incorrect"}">${isCorrect ? "✓" : "✗"}</span>`;
-    review.appendChild(p);
+    if (!isCorrect && userAns !== "") {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <strong>Q${idx+1}:</strong> ${q.text}<br>
+        Your answer: ${userAns || "(blank)"} &nbsp;|&nbsp; Correct: ${q.answer}
+        <br><label><input type="checkbox" class="review-check" data-idx="${idx}"> I reviewed this mistake</label>
+      `;
+      review.appendChild(div);
+    }
   });
 
-  // Award points for every answered question (right or wrong)
-  const pointsEarned = answered * 5 + correct * 2;
-  progress.points += pointsEarned;
+  const basePoints = answered * 5 + correct * 2;
+  progress.points += basePoints;
   const oldLevel = progress.level;
   progress.level = Math.floor(progress.points / 100) + 1;
   saveProgress();
 
-  document.getElementById("scoreDisplay").textContent = `${correct} / 20`;
-  document.getElementById("pointsEarned").textContent = `Great effort! You earned points for answering ${answered} questions.`;
+  document.getElementById("scoreDisplay").textContent = `${correct} / 10`;
+  document.getElementById("pointsEarned").textContent = `You answered ${answered} questions. Review mistakes below to earn extra points!`;
   const levelMsg = document.getElementById("levelUpMsg");
   if (progress.level > oldLevel) {
     levelMsg.textContent = `🎉 Level up! You are now Level ${progress.level}.`;
@@ -568,6 +686,19 @@ function submitExam() {
   } else {
     levelMsg.textContent = "";
   }
+
+  document.querySelectorAll(".review-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      if (cb.checked && !cb.dataset.awarded) {
+        progress.points += 5;
+        progress.level = Math.floor(progress.points / 100) + 1;
+        saveProgress();
+        cb.dataset.awarded = "true";
+        cb.disabled = true;
+        alert("Points earned for reviewing! +5");
+      }
+    });
+  });
 
   document.getElementById("examCard").classList.add("hidden");
   document.getElementById("resultsCard").classList.remove("hidden");
@@ -581,7 +712,6 @@ function resetProgress() {
   }
 }
 
-// Tabs
 document.getElementById("tabExam").addEventListener("click", () => {
   document.getElementById("examTab").style.display = "block";
   document.getElementById("studySpace").style.display = "none";
@@ -599,13 +729,11 @@ document.getElementById("backToExam").addEventListener("click", () => {
   document.getElementById("tabExam").click();
 });
 
-// Store
 document.getElementById("openStore").addEventListener("click", openStore);
 document.getElementById("closeStore").addEventListener("click", () => {
   document.getElementById("storeModal").classList.remove("open");
 });
 
-// Exam controls
 document.getElementById("beginBtn").addEventListener("click", startExam);
 document.getElementById("submitBtn").addEventListener("click", submitExam);
 document.getElementById("retryBtn").addEventListener("click", () => {
@@ -614,7 +742,6 @@ document.getElementById("retryBtn").addEventListener("click", () => {
 });
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
 
-// Init
 loadProgress();
 </script>
 </body>

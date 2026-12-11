@@ -545,7 +545,7 @@ let timeLeft = 480;
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
-  const category = document.getElementById("categorySelect").value);
+  const category = document.getElementById("categorySelect").value;
   currentQuestions = category === "computation"
     ? generateComputation(grade, progress.level)
     : generateReasoning(grade, progress.level);

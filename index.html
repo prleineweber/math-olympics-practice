@@ -456,6 +456,12 @@ function renderRoom() {
   const ball = inventory.ball || "";
 
   const scenes = [
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-lights-switch-clean.jpg", desk:1, chair:1, bed:1, lights:1, switch:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-lights-clean.jpg", desk:1, chair:1, bed:1, lights:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-soccer-clean.jpg", desk:1, chair:1, bed:1, ballSoccer:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-batman-clean.jpg", desk:1, chair:1, bed:1, posterBatman:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-bear-clean.jpg", desk:1, chair:1, bed:1, bear:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-clean.jpg", desk:1, chair:1, bed:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-lights-soccer.jpg", desk:1, chair:1, bed:1, lights:1, ballSoccer:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-lights.jpg", desk:1, chair:1, bed:1, lights:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-soccer.jpg", desk:1, chair:1, bed:1, ballSoccer:1 },
@@ -580,8 +586,14 @@ function openStore() {
       btnHtml = `<button disabled>Need a bed first</button>`;
     } else if (item.type === "lamp" && (!inventory.desk || !inventory.chair)) {
       btnHtml = `<button disabled>Need desk & chair</button>`;
-    } else if (["lights", "switch", "ball"].includes(item.type) && (!inventory.desk || !inventory.bed || !inventory.chair)) {
+    } else if (item.type === "ball" && (!inventory.desk || !inventory.bed || !inventory.chair)) {
       btnHtml = `<button disabled>Need desk, bed & chair</button>`;
+    } else if (item.type === "poster" && (!inventory.desk || !inventory.bed || !inventory.chair)) {
+      btnHtml = `<button disabled>Need core items first</button>`;
+    } else if (item.type === "lights" && (!inventory.desk || !inventory.bed || !inventory.chair)) {
+      btnHtml = `<button disabled>Need core items first</button>`;
+    } else if (item.type === "switch" && !inventory.lights) {
+      btnHtml = `<button disabled>Get lights first</button>`;
     } else if (spaceTaken) {
       btnHtml = `<button disabled>Space full</button>`;
     } else if (available < item.price) {

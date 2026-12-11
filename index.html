@@ -330,7 +330,7 @@ let gender = "male";
 let progress = { points: 0, level: 1, spent: 0 };
 let inventory = {
   desk: null, chair: null, bed: null, lamp: false, poster: null,
-  toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null
+  toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false
 };
 const mcsSvg = `<svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="80" height="80" rx="12" fill="#e53935" stroke="#fff" stroke-width="6"/><path d="M25 35 L50 60 L75 35 L75 70 L50 90 L25 70 Z" fill="#fff"/><polygon points="50,18 62,35 38,35" fill="#fff"/><text x="50" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#e53935" font-family="Arial,sans-serif">M</text></svg>`;
 
@@ -345,7 +345,8 @@ const storeCatalog = [
   { id: "stuffedDino", type: "stuffed", name: "Dino Plush", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg", roomKey: "bed-dino" },
   { id: "posterScenery", type: "poster", name: "Scenery Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg", roomKey: "poster-scenery" },
   { id: "posterBatman", type: "poster", name: "Batman Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman.jpg", roomKey: "poster-batman" },
-  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster-mcs.jpg", roomKey: "poster-mcs" }
+  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster-mcs.jpg", roomKey: "poster-mcs" },
+  { id: "lights1", type: "lights", name: "LED Ceiling Lights", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", roomKey: "led" }
 ];
 
 const stages = [
@@ -431,16 +432,20 @@ function renderRoom() {
   const hasChair = !!inventory.chair;
   const hasBed = !!inventory.bed;
   const hasLamp = !!inventory.lamp;
-  const hasPoster = inventory.poster;
-  const hasStuffed = inventory.stuffed;
+  const stuffedItem = inventory.stuffed ? storeCatalog.find(i => i.id === inventory.stuffed) : null;
+  const posterItem = inventory.poster ? storeCatalog.find(i => i.id === inventory.poster) : null;
+  const hasLights = !!inventory.lights;
+  const stuffedKey = stuffedItem ? stuffedItem.roomKey : null;
+  const posterKey = posterItem ? posterItem.roomKey : null;
   let bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg";
-  // Priority: stuffed on bed > posters > furniture combos
-  if (hasStuffed === "bed-bear") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-bear.jpg";
-  else if (hasStuffed === "bed-squish") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-squish.jpg";
-  else if (hasStuffed === "bed-dino") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg";
-  else if (hasPoster === "poster-scenery") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg";
-  else if (hasPoster === "poster-batman") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman.jpg";
-  else if (hasPoster === "poster-mcs") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs.jpg";
+  // Priority: lights > stuffed > posters > furniture
+  if (hasLights) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg";
+  else if (stuffedKey === "bed-bear") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-bear.jpg";
+  else if (stuffedKey === "bed-squish") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-squish.jpg";
+  else if (stuffedKey === "bed-dino") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg";
+  else if (posterKey === "poster-scenery") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg";
+  else if (posterKey === "poster-batman") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman.jpg";
+  else if (posterKey === "poster-mcs") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs.jpg";
   else if (hasDesk && hasChair && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg";
   else if (hasDesk && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed.jpg";
   else if (hasDesk && hasChair) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg";
@@ -464,11 +469,14 @@ function renderRoom() {
   if (hasBed) owned.push("bed");
   if (hasLamp) owned.push("lamp");
   if (hasPoster) owned.push("poster");
+  if (inventory.stuffed) owned.push("stuffed");
+  if (inventory.lights) owned.push("lights");
   status.textContent = owned.length ? "Room has: " + owned.join(", ") : "Room is empty — buy items in the store!";
 }
 
 function getOwnedItem(type) {
   if (type === "lamp") return inventory.lamp ? storeCatalog.find(i => i.type === "lamp") : null;
+  if (type === "lights") return inventory.lights ? storeCatalog.find(i => i.type === "lights") : null;
   const ownedId = inventory[type];
   if (!ownedId) return null;
   return storeCatalog.find(i => i.id === ownedId) || null;
@@ -520,6 +528,7 @@ function buyItem(id) {
   if (available < item.price) return;
   progress.spent += item.price;
   if (item.type === "lamp") inventory.lamp = true;
+  else if (item.type === "lights") inventory.lights = true;
   else inventory[item.type] = item.id;
   saveProgress();
   renderRoom();
@@ -533,6 +542,7 @@ function sellItem(id) {
   const refund = Math.floor(item.price / 2);
   progress.spent = Math.max(0, progress.spent - refund);
   if (item.type === "lamp") inventory.lamp = false;
+  else if (item.type === "lights") inventory.lights = false;
   else inventory[item.type] = null;
   saveProgress();
   renderRoom();
@@ -778,7 +788,7 @@ function submitExam() {
 function resetProgress() {
   if (confirm("Reset all progress and decorations for this user? This cannot be undone.")) {
     progress = { points: 0, level: 1, spent: 0 };
-    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null };
+    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false };
     saveProgress();
   }
 }

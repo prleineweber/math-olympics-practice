@@ -332,12 +332,13 @@
 
 <div class="modal open" id="usernameModal">
   <div class="modal-content">
+    <button class="close-x" type="button" onclick="handleUseGuest(event)" title="Continue as guest">×</button>
     <h2>Welcome!</h2>
     <p>Enter a username to save your progress on this device, or continue as a guest.</p>
-    <input type="text" id="usernameInput" placeholder="Type a username (letters & numbers)" style="width:100%; margin:0.5rem 0;">
-    <button class="primary" id="saveUsername" type="button" style="width:100%;" onclick="handleSaveUsername(event)">Continue with Username</button>
-    <button class="primary" id="useGuest" type="button" style="width:100%; background:#888; margin-top:0.5rem;" onclick="handleUseGuest(event)">Continue as Guest</button>
-    <p style="font-size:0.85rem; color:#666; margin-top:1rem;">To move progress to another device, use Export / Import on the Practice Exam page.</p>
+    <input type="text" id="usernameInput" placeholder="Type a username (letters & numbers)" style="width:100%; margin:0.5rem 0;" autocomplete="off">
+    <button class="primary" type="button" style="width:100%; font-size:1.1rem;" onclick="handleSaveUsername(event)">Continue with Username</button>
+    <button class="primary" type="button" style="width:100%; background:#555; margin-top:0.6rem; font-size:1.1rem;" onclick="handleUseGuest(event)">Continue as Guest</button>
+    <p style="font-size:0.85rem; color:#666; margin-top:1rem;">Click the × or “Continue as Guest” if you just want to start practicing.</p>
   </div>
 </div>
 
@@ -348,8 +349,15 @@
 
 <script>
 
+function closeUsernameModal() {
+  const modal = document.getElementById("usernameModal");
+  if (modal) {
+    modal.classList.remove("open");
+    modal.style.display = "none";
+  }
+}
 function handleSaveUsername(e) {
-  if (e) e.preventDefault();
+  if (e) { e.preventDefault(); e.stopPropagation(); }
   const input = document.getElementById("usernameInput");
   const name = (input ? input.value : "").trim().replace(/[^a-zA-Z0-9]/g, "");
   if (name.length < 2) {
@@ -357,19 +365,25 @@ function handleSaveUsername(e) {
     return;
   }
   currentUser = name.toLowerCase();
-  localStorage.setItem("mathOlympicsUser", currentUser);
-  const modal = document.getElementById("usernameModal");
-  if (modal) modal.classList.remove("open");
+  try { localStorage.setItem("mathOlympicsUser", currentUser); } catch(err) {}
+  closeUsernameModal();
   if (typeof loadProgress === "function") loadProgress();
 }
 function handleUseGuest(e) {
-  if (e) e.preventDefault();
+  if (e) { e.preventDefault(); e.stopPropagation(); }
   currentUser = "guest";
-  localStorage.setItem("mathOlympicsUser", "guest");
-  const modal = document.getElementById("usernameModal");
-  if (modal) modal.classList.remove("open");
+  try { localStorage.setItem("mathOlympicsUser", "guest"); } catch(err) {}
+  closeUsernameModal();
   if (typeof loadProgress === "function") loadProgress();
 }
+// Auto-skip modal if a user is already saved
+try {
+  const saved = localStorage.getItem("mathOlympicsUser");
+  if (saved) {
+    currentUser = saved;
+    setTimeout(closeUsernameModal, 50);
+  }
+} catch(err) {}
 
 function setCookie(name, value, days = 365) {
   const d = new Date();
@@ -921,4 +935,5 @@ if (savedUser && savedUser !== "guest") {
 </script>
 </body>
 </html>
+
 

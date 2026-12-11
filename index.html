@@ -178,7 +178,7 @@
 <body>
 <header>
   <h1>Math Olympics Practice <span style="font-size:0.7rem;opacity:0.7;">v2.4 Posters</span></h1>
-  <div class="user-badge" id="userBadge">Guest</div>
+  <div class="user-badge" id="userBadge" style="cursor:pointer;" title="Click to set a username">Guest</div>
   <nav>
     <button id="tabExam" class="active">Practice Exam</button>
     <button id="tabStudy">My Study Space</button>
@@ -883,6 +883,11 @@ document.getElementById("closeX").addEventListener("click", () => {
 });
 
 document.getElementById("beginBtn").addEventListener("click", startExam);
+document.getElementById("userBadge").addEventListener("click", () => {
+  if (currentUser === "guest") {
+    document.getElementById("usernameModal").classList.add("open");
+  }
+});
 document.getElementById("customizeBtn").addEventListener("click", () => {
   document.getElementById("tabStudy").click();
 });

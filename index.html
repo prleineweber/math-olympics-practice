@@ -468,12 +468,15 @@ function openStore() {
   const modal = document.getElementById("storeModal");
   const list = document.getElementById("storeItems");
   list.innerHTML = "";
+  const available = progress.points - progress.spent;
+  document.getElementById("storePoints").textContent = `You have ${available} points to spend!`;
   roomStages.forEach((stage, i) => {
-    if (i === 0) return; // skip empty
+    if (i === 0) return;
     const div = document.createElement("div");
     div.className = "store-item";
     const owned = roomStage >= i;
     const isNext = roomStage === i - 1;
+    const canAfford = available >= (stage.price || 0);
     const isMystery = stage.id === "smith" && !owned;
     const preview = isMystery 
       ? `<div class="store-preview-img" style="background:#333;color:#fff;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:bold;">?</div>`
@@ -481,16 +484,22 @@ function openStore() {
     let btn = "";
     if (owned) {
       btn = `<button disabled>Owned</button>`;
+    } else if (isNext && canAfford) {
+      btn = `<button data-action="buy" data-stage="${i}" data-price="${stage.price || 0}">Buy (${stage.price || 0} pts)</button>`;
     } else if (isNext) {
-      btn = `<button data-action="buy" data-stage="${i}">Buy</button>`;
+      btn = `<button disabled>Need ${(stage.price || 0) - available} more</button>`;
     } else {
       btn = `<button disabled>Locked</button>`;
     }
-    div.innerHTML = `<div style="display:flex;align-items:center;">${preview}<div>${stage.name}</div></div>${btn}`;
+    div.innerHTML = `<div style="display:flex;align-items:center;">${preview}<div><strong>${stage.name}</strong><br><small>${stage.price || 0} points</small></div></div>${btn}`;
     list.appendChild(div);
   });
   list.querySelectorAll("button[data-action]").forEach(btn => {
     btn.addEventListener("click", () => {
+      const price = parseInt(btn.dataset.price) || 0;
+      const avail = progress.points - progress.spent;
+      if (avail < price) return;
+      progress.spent += price;
       roomStage = parseInt(btn.dataset.stage);
       saveProgress();
       renderRoom();

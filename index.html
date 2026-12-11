@@ -455,6 +455,12 @@ function renderRoom() {
   const ball = inventory.ball || "";
 
   const scenes = [
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-batman.jpg", desk:1, posterBatman:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-messi.jpg", desk:1, posterMessi:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-mcs.jpg", desk:1, posterMCS:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-soccer.jpg", desk:1, ballSoccer:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lights-only.jpg", desk:1, lights:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-batman.jpg", bed:1, posterBatman:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-full-soccer.jpg", desk:1, chair:1, bed:1, lights:1, ballSoccer:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed-lights.jpg", desk:1, chair:1, bed:1, lights:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed-squish-lights.jpg", desk:1, bed:1, squish:1, lights:1 },
@@ -501,9 +507,9 @@ function renderRoom() {
     let score = 0;
     for (const k of Object.keys(want)) {
       const has = !!s[k];
-      if (want[k] && has) score += 3;
-      else if (want[k] && !has) score -= 2;
-      else if (!want[k] && has) score -= 1;
+      if (want[k] && has) score += 5;
+      else if (want[k] && !has) score -= 3;
+      else if (!want[k] && has) score -= 4;
     }
     if (score > bestScore) { bestScore = score; best = s; }
   }

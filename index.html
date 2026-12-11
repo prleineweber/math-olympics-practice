@@ -112,7 +112,7 @@
   .room-item {
     position: absolute;
     pointer-events: none;
-    filter: drop-shadow(3px 4px 6px rgba(0,0,0,0.3));
+    filter: drop-shadow(4px 6px 8px rgba(0,0,0,0.45));
   }
   .pos-desk { bottom: 12%; left: 5%; width: 32%; }
   .pos-chair { bottom: 8%; left: 28%; width: 16%; }
@@ -247,14 +247,14 @@
       <h2>My Study Space</h2>
       <p>Looking in from the doorway — realistic CGI bedroom. Buy items in the store to furnish it!</p>
       <div class="doorway-view" id="room">
-        <img class="room-item pos-desk" id="layerDesk" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-desk.jpg" style="display:none;" alt="">
-        <img class="room-item pos-chair" id="layerChair" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-chair.jpg" style="display:none;" alt="">
-        <img class="room-item pos-bed" id="layerBed" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bed.jpg" style="display:none;" alt="">
-        <img class="room-item pos-lamp" id="layerLamp" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-lamp.jpg" style="display:none;" alt="">
+        <img class="room-item pos-desk" id="layerDesk" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-desk.png" style="display:none;" alt="">
+        <img class="room-item pos-chair" id="layerChair" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-chair.png" style="display:none;" alt="">
+        <img class="room-item pos-bed" id="layerBed" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bed.png" style="display:none;" alt="">
+        <img class="room-item pos-lamp" id="layerLamp" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-lamp.png" style="display:none;" alt="">
         <img class="room-item pos-poster" id="layerPoster" src="" style="display:none;" alt="">
         <img class="room-item pos-stuffed" id="layerStuffed" src="" style="display:none;" alt="">
         <img class="room-item pos-ball" id="layerBall" src="" style="display:none;" alt="">
-        <img class="room-item pos-lights" id="layerLights" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-lights.jpg" style="display:none;" alt="">
+        <img class="room-item pos-lights" id="layerLights" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-lights.png" style="display:none;" alt="">
       </div>
       <div style="text-align:center; margin-top:1rem;">
         <button class="store-btn" id="openStore">🛍️ Open Store</button>
@@ -465,23 +465,23 @@ function renderRoom() {
   show("layerLights", !!inventory.lights);
   // Poster
   const posterMap = {
-    posterMCS: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster-mcs.jpg",
-    posterBatman: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster-batman.jpg",
-    posterMessi: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster-messi.jpg"
+    posterMCS: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster-mcs.png",
+    posterBatman: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster-batman.png",
+    posterMessi: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster-messi.png"
   };
   show("layerPoster", !!inventory.poster, posterMap[inventory.poster] || "");
   // Stuffed
   const stuffedMap = {
-    stuffedBear: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bear.jpg",
-    stuffedSquish: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-squish.jpg",
-    stuffedDino: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-dino.jpg"
+    stuffedBear: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bear.png",
+    stuffedSquish: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-squish.png",
+    stuffedDino: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-dino.png"
   };
   show("layerStuffed", !!inventory.stuffed, stuffedMap[inventory.stuffed] || "");
   // Ball
   const ballMap = {
-    ballSoccer: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-soccer.jpg",
-    ballFootball: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-football.jpg",
-    ballBasketball: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-basketball.jpg"
+    ballSoccer: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-soccer.png",
+    ballFootball: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-football.png",
+    ballBasketball: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-basketball.png"
   };
   show("layerBall", !!inventory.ball, ballMap[inventory.ball] || "");
   // Status

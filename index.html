@@ -330,7 +330,7 @@ let gender = "male";
 let progress = { points: 0, level: 1, spent: 0 };
 let inventory = {
   desk: null, chair: null, bed: null, lamp: false, poster: null,
-  toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false
+  toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false, ball: null
 };
 const mcsSvg = `<svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="80" height="80" rx="12" fill="#e53935" stroke="#fff" stroke-width="6"/><path d="M25 35 L50 60 L75 35 L75 70 L50 90 L25 70 Z" fill="#fff"/><polygon points="50,18 62,35 38,35" fill="#fff"/><text x="50" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#e53935" font-family="Arial,sans-serif">M</text></svg>`;
 
@@ -344,9 +344,13 @@ const storeCatalog = [
   { id: "stuffedSquish", type: "stuffed", name: "Squishmallow", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-squish.jpg", roomKey: "bed-squish" },
   { id: "stuffedDino", type: "stuffed", name: "Dino Plush", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg", roomKey: "bed-dino" },
   { id: "posterScenery", type: "poster", name: "Scenery Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg", roomKey: "poster-scenery" },
-  { id: "posterBatman", type: "poster", name: "Batman Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman.jpg", roomKey: "poster-batman" },
-  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster-mcs.jpg", roomKey: "poster-mcs" },
-  { id: "lights1", type: "lights", name: "LED Ceiling Lights", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", roomKey: "led" }
+  { id: "posterBatman", type: "poster", name: "Batman Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman2.jpg", roomKey: "poster-batman" },
+  { id: "posterMessi", type: "poster", name: "Messi Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-messi.jpg", roomKey: "poster-messi" },
+  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs2.jpg", roomKey: "poster-mcs" },
+  { id: "lights1", type: "lights", name: "LED Ceiling Lights", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", roomKey: "led" },
+  { id: "ballSoccer", type: "ball", name: "Soccer Ball", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-soccer.jpg", roomKey: "ball-soccer" },
+  { id: "ballFootball", type: "ball", name: "Football", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-football.jpg", roomKey: "ball-football" },
+  { id: "ballBasketball", type: "ball", name: "Basketball", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-basketball.jpg", roomKey: "ball-basketball" }
 ];
 
 const stages = [
@@ -442,27 +446,36 @@ function renderRoom() {
 
   // List of available integrated renders with what they contain
   const scenes = [
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed-bear-lights.jpg", desk:1, bed:1, bear:1, lights:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-bear-lights.jpg", bed:1, bear:1, lights:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed-squish.jpg", desk:1, bed:1, squish:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg", desk:1, chair:1, bed:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed.jpg", desk:1, bed:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg", desk:1, chair:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg", desk:1, lamp:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-bear.jpg", bed:1, bear:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-squish.jpg", bed:1, squish:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg", bed:1, dino:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-poster.jpg", bed:1, poster:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg", poster:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman.jpg", poster:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", lights:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg", desk:1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg", bed:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman2.jpg", posterBatman: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-messi.jpg", posterMessi: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs2.jpg", posterMCS: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-soccer.jpg", ballSoccer: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-football.jpg", ballFootball: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-basketball.jpg", ballBasketball: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-bear.jpg", bed: 1, bear: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-squish.jpg", bed: 1, squish: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg", bed: 1, dino: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg", desk: 1, chair: 1, bed: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed.jpg", desk: 1, bed: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg", desk: 1, chair: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg", desk: 1, lamp: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", lights: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg", desk: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg", bed: 1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg" }
   ];
 
   // Score each scene by how well it matches what the user owns
-  const want = { desk: hasDesk, chair: hasChair, bed: hasBed, lamp: hasLamp, lights: hasLights, bear: hasBear, squish: hasSquish, dino: hasDino, poster: hasPoster };
+  const want = {
+    desk: hasDesk, chair: hasChair, bed: hasBed, lamp: hasLamp, lights: hasLights,
+    bear: hasBear, squish: hasSquish, dino: hasDino,
+    posterBatman: posterId === "posterBatman",
+    posterMessi: posterId === "posterMessi",
+    posterMCS: posterId === "posterMCS",
+    ballSoccer: inventory.ball === "ballSoccer",
+    ballFootball: inventory.ball === "ballFootball",
+    ballBasketball: inventory.ball === "ballBasketball"
+  };
   let best = scenes[scenes.length - 1];
   let bestScore = -1;
   for (const s of scenes) {
@@ -495,7 +508,8 @@ function renderRoom() {
   if (hasBear) owned.push("bear");
   if (hasSquish) owned.push("squish");
   if (hasDino) owned.push("dino");
-  if (hasPoster) owned.push("poster");
+  if (posterId) owned.push(posterId.replace("poster",""));
+  if (inventory.ball) owned.push(inventory.ball.replace("ball",""));
   if (hasLights) owned.push("lights");
   status.textContent = owned.length ? "Room has: " + owned.join(", ") : "Room is empty — buy items in the store!";
 }
@@ -521,9 +535,16 @@ function openStore() {
     const spaceTaken = ownedItem && !isOwned;
     const preview = item.img ? `<img class="store-preview-img" src="${item.img}" alt="${item.name}">` : "";
     let btnHtml = "";
-    if (isOwned) {
+    const isCore = ["desk", "bed", "chair"].includes(item.type);
+    if (isOwned && isCore) {
+      btnHtml = `<button disabled>Core item</button>`;
+    } else if (isOwned) {
       const sellPrice = Math.floor(item.price / 2);
       btnHtml = `<button data-action="sell" data-id="${item.id}">Sell (${sellPrice} pts)</button>`;
+    } else if (item.type === "stuffed" && !inventory.bed) {
+      btnHtml = `<button disabled>Need a bed first</button>`;
+    } else if (item.type === "lamp" && !inventory.desk) {
+      btnHtml = `<button disabled>Need a desk first</button>`;
     } else if (spaceTaken) {
       btnHtml = `<button disabled>Space full</button>`;
     } else if (available < item.price) {
@@ -814,7 +835,7 @@ function submitExam() {
 function resetProgress() {
   if (confirm("Reset all progress and decorations for this user? This cannot be undone.")) {
     progress = { points: 0, level: 1, spent: 0 };
-    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false };
+    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false, ball: null };
     saveProgress();
   }
 }

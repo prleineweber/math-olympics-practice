@@ -317,8 +317,8 @@
     <h2>Welcome!</h2>
     <p>Enter a username to save your progress on this device, or continue as a guest.</p>
     <input type="text" id="usernameInput" placeholder="Type a username (letters & numbers)" style="width:100%; margin:0.5rem 0;">
-    <button class="primary" id="saveUsername" style="width:100%;">Continue with Username</button>
-    <button class="primary" id="useGuest" style="width:100%; background:#888; margin-top:0.5rem;">Continue as Guest</button>
+    <button class="primary" id="saveUsername" type="button" style="width:100%;">Continue with Username</button>
+    <button class="primary" id="useGuest" type="button" style="width:100%; background:#888; margin-top:0.5rem;">Continue as Guest</button>
     <p style="font-size:0.85rem; color:#666; margin-top:1rem;">To move progress to another device, use Export / Import on the Practice Exam page.</p>
   </div>
 </div>
@@ -713,22 +713,32 @@ function importProgress(file) {
   reader.readAsText(file);
 }
 
-document.getElementById("saveUsername").addEventListener("click", () => {
-  const name = document.getElementById("usernameInput").value.trim().replace(/[^a-zA-Z0-9]/g, "");
-  if (name.length < 2) {
-    alert("Please enter at least 2 letters or numbers.");
-    return;
+document.addEventListener("DOMContentLoaded", () => {
+  const saveBtn = document.getElementById("saveUsername");
+  const guestBtn = document.getElementById("useGuest");
+  if (saveBtn) {
+    saveBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("usernameInput").value.trim().replace(/[^a-zA-Z0-9]/g, "");
+      if (name.length < 2) {
+        alert("Please enter at least 2 letters or numbers.");
+        return;
+      }
+      currentUser = name.toLowerCase();
+      localStorage.setItem("mathOlympicsUser", currentUser);
+      document.getElementById("usernameModal").classList.remove("open");
+      loadProgress();
+    });
   }
-  currentUser = name.toLowerCase();
-  localStorage.setItem("mathOlympicsUser", currentUser);
-  document.getElementById("usernameModal").classList.remove("open");
-  loadProgress();
-});
-document.getElementById("useGuest").addEventListener("click", () => {
-  currentUser = "guest";
-  localStorage.setItem("mathOlympicsUser", "guest");
-  document.getElementById("usernameModal").classList.remove("open");
-  loadProgress();
+  if (guestBtn) {
+    guestBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      currentUser = "guest";
+      localStorage.setItem("mathOlympicsUser", "guest");
+      document.getElementById("usernameModal").classList.remove("open");
+      loadProgress();
+    });
+  }
 });
 
 document.getElementById("tabExam").addEventListener("click", () => {

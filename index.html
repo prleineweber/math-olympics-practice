@@ -161,7 +161,7 @@
 </head>
 <body>
 <header>
-  <h1>Math Olympics Practice <span style="font-size:0.7rem;opacity:0.7;">v2.1 CGI</span></h1>
+  <h1>Math Olympics Practice <span style="font-size:0.7rem;opacity:0.7;">v2.2 Integrated</span></h1>
   <div class="user-badge" id="userBadge">Guest</div>
   <nav>
     <button id="tabExam" class="active">Practice Exam</button>
@@ -230,16 +230,7 @@
     <div class="card">
       <h2>My Study Space</h2>
       <p>Looking in from the doorway — realistic CGI bedroom. Buy items in the store to furnish it!</p>
-      <div class="doorway-view" id="room">
-        <img class="item-img desk-img" id="deskItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/desk.jpg" style="display:none;" alt="Desk">
-        <img class="item-img chair-img" id="chairItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/chair.jpg" style="display:none;" alt="Chair">
-        <img class="item-img bed-img" id="bedItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/bed.jpg" style="display:none;" alt="Bed">
-        <img class="item-img lamp-img" id="lampItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/lamp.jpg" style="display:none;" alt="Lamp">
-        <img class="item-img poster-img" id="posterItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster.jpg" style="display:none;" alt="Poster">
-        <img class="item-img toy-desk-img" id="toyDesk" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/lego.jpg" style="display:none;" alt="Toy">
-        <img class="item-img toy-floor1-img" id="toyFloor1" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/soccer.jpg" style="display:none;" alt="Soccer">
-        <img class="item-img toy-floor2-img" id="toyFloor2" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/soccer.jpg" style="display:none;" alt="Ball">
-      </div>
+      <div class="doorway-view" id="room"></div>
       <div style="text-align:center; margin-top:1rem;">
         <button class="store-btn" id="openStore">🛍️ Open Store</button>
         <button class="primary" id="backToExam" style="margin-left:0.5rem;">Back to Practice Exams</button>
@@ -441,18 +432,20 @@ function updateProgressDisplay() {
 }
 
 function renderRoom() {
-  const show = (id, owned) => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = owned ? "block" : "none";
-  };
-  show("deskItem", !!inventory.desk);
-  show("chairItem", !!inventory.chair);
-  show("bedItem", !!inventory.bed);
-  show("lampItem", !!inventory.lamp);
-  show("posterItem", !!inventory.poster);
-  show("toyDesk", !!inventory.toyDesk);
-  show("toyFloor1", !!inventory.toyFloor1);
-  show("toyFloor2", !!inventory.toyFloor2);
+  const room = document.getElementById("room");
+  if (!room) return;
+  const hasDesk = !!inventory.desk;
+  const hasChair = !!inventory.chair;
+  const hasBed = !!inventory.bed;
+  const hasLamp = !!inventory.lamp;
+  let bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg";
+  if (hasDesk && hasChair && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg";
+  else if (hasDesk && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed.jpg";
+  else if (hasDesk && hasChair) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg";
+  else if (hasDesk && hasLamp) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg";
+  else if (hasDesk) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg";
+  else if (hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg";
+  room.style.backgroundImage = `url("${bg}")`;
 }
 
 function getOwnedItem(type) {

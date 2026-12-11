@@ -572,8 +572,10 @@ function openStore() {
       btnHtml = `<button data-action="sell" data-id="${item.id}">Sell (${sellPrice} pts)</button>`;
     } else if (item.type === "stuffed" && !inventory.bed) {
       btnHtml = `<button disabled>Need a bed first</button>`;
-    } else if (item.type === "lamp" && !inventory.desk) {
-      btnHtml = `<button disabled>Need a desk first</button>`;
+    } else if (item.type === "lamp" && (!inventory.desk || !inventory.chair)) {
+      btnHtml = `<button disabled>Need desk & chair</button>`;
+    } else if (["lights", "switch", "ball"].includes(item.type) && (!inventory.desk || !inventory.bed || !inventory.chair)) {
+      btnHtml = `<button disabled>Need desk, bed & chair</button>`;
     } else if (spaceTaken) {
       btnHtml = `<button disabled>Space full</button>`;
     } else if (available < item.price) {

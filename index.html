@@ -456,6 +456,10 @@ function renderRoom() {
   const ball = inventory.ball || "";
 
   const scenes = [
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-only.jpg", desk:1, chair:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-lamp-only.jpg", desk:1, chair:1, lamp:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-only.jpg", desk:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-only.jpg", bed:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-lights-switch-clean.jpg", desk:1, chair:1, bed:1, lights:1, switch:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-lights-clean.jpg", desk:1, chair:1, bed:1, lights:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-core-soccer-clean.jpg", desk:1, chair:1, bed:1, ballSoccer:1 },
@@ -541,9 +545,9 @@ function renderRoom() {
     let score = 0;
     for (const k of Object.keys(want)) {
       const has = !!s[k];
-      if (want[k] && has) score += 5;
-      else if (want[k] && !has) score -= 3;
-      else if (!want[k] && has) score -= 4;
+      if (want[k] && has) score += 10;
+      else if (want[k] && !has) score -= 5;
+      else if (!want[k] && has) score -= 20;
     }
     if (score > bestScore) { bestScore = score; best = s; }
   }

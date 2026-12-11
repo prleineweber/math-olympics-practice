@@ -3,180 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACSI Math Olympics Practice Exam Simulator</title>
+<title>Math Olympics Practice & Study Space</title>
 <style>
   :root {
-    --primary: #003366;
-    --accent: #c8102e;
-    --bg: #f4f6f8;
+    --primary: #1a5f7a;
+    --accent: #ff6b6b;
+    --secondary: #4ecdc4;
+    --bg: #f0f4f8;
     --card: #ffffff;
-    --text: #222;
-    --border: #d0d7de;
+    --text: #2c3e50;
+    --border: #dce4ec;
+    --fun: #ffe66d;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI", "Comic Sans MS", system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
   }
   header {
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary), #159895);
     color: white;
-    padding: 1.2rem 2rem;
+    padding: 1rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 0.5rem;
   }
-  header h1 {
-    margin: 0;
-    font-size: 1.6rem;
+  header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+  nav { display: flex; gap: 0.5rem; }
+  nav button {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
     font-weight: 600;
   }
-  header .stats {
-    font-size: 0.95rem;
-  }
-  .container {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-  }
+  nav button.active { background: white; color: var(--primary); }
+  .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 16px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   }
   h2 { margin-top: 0; color: var(--primary); }
   label { display: block; margin: 0.8rem 0 0.3rem; font-weight: 600; }
-  select, input[type="text"], button {
-    padding: 0.6rem 0.8rem;
+  select, input[type="text"], button.primary {
+    padding: 0.65rem 1rem;
     font-size: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
   }
   select { min-width: 180px; }
-  button {
-    background: var(--primary);
+  button.primary {
+    background: var(--secondary);
     color: white;
     border: none;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
     margin-top: 1rem;
   }
-  button:hover { background: #002244; }
-  button.secondary { background: #555; }
-  button.secondary:hover { background: #333; }
-  .timer {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: var(--accent);
-    text-align: center;
+  button.primary:hover { filter: brightness(1.1); }
+  .progress-wrap {
     margin: 1rem 0;
+    background: #e9ecef;
+    border-radius: 20px;
+    height: 22px;
+    overflow: hidden;
   }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), #44a08d);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 20px;
+  }
+  .progress-label { font-size: 0.9rem; text-align: center; margin-top: 0.3rem; color: #555; }
+  .timer { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-align: center; margin: 1rem 0; }
   .question {
-    margin: 1.2rem 0;
+    margin: 1rem 0;
     padding: 1rem;
-    background: #fafbfc;
-    border-left: 4px solid var(--primary);
-    border-radius: 4px;
+    background: #f8fbff;
+    border-radius: 12px;
+    border-left: 5px solid var(--secondary);
   }
   .question-num { font-weight: bold; color: var(--primary); }
-  .answer-input {
-    margin-top: 0.5rem;
-    width: 180px;
-  }
-  .results {
-    text-align: center;
-  }
-  .score-big {
-    font-size: 2.5rem;
-    color: var(--primary);
-    margin: 0.5rem 0;
-  }
+  .answer-input { margin-top: 0.5rem; width: 200px; }
+  .results { text-align: center; }
+  .score-big { font-size: 2.4rem; color: var(--primary); margin: 0.5rem 0; }
   .correct { color: #2e7d32; }
   .incorrect { color: #c62828; }
-  footer {
-    text-align: center;
+  footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #666; }
+
+  /* Study Space */
+  #studySpace { display: none; }
+  .room {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    height: 380px;
+    margin: 1rem auto;
+    background: linear-gradient(#a8d8ea, #c9e9f6);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid #8ecae6;
+    box-shadow: inset 0 -80px 40px rgba(0,0,0,0.05);
+  }
+  .floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: #d4a574;
+    border-top: 6px solid #b8895a;
+  }
+  .window {
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    width: 120px;
+    height: 100px;
+    background: #87ceeb;
+    border: 8px solid #5a9bd4;
+    border-radius: 8px;
+  }
+  .window::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 4px;
+    background: #5a9bd4;
+  }
+  .item {
+    position: absolute;
+    font-size: 2.5rem;
+    transition: all 0.3s;
+  }
+  .desk { bottom: 90px; left: 80px; font-size: 3.5rem; }
+  .chair { bottom: 70px; left: 140px; font-size: 2.8rem; }
+  .bed { bottom: 80px; right: 40px; font-size: 3.2rem; }
+  .lamp { bottom: 160px; left: 40px; font-size: 2.2rem; }
+  .poster { top: 50px; left: 40px; font-size: 2rem; background: white; padding: 8px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .store-btn {
+    background: var(--fun);
+    color: #333;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.05rem;
+  }
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal.open { display: flex; }
+  .modal-content {
+    background: white;
+    border-radius: 20px;
     padding: 1.5rem;
-    font-size: 0.85rem;
-    color: #666;
+    max-width: 520px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
   }
-  .level-badge {
-    display: inline-block;
-    background: var(--accent);
+  .store-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    border-bottom: 1px solid #eee;
+  }
+  .store-item button {
+    background: var(--secondary);
     color: white;
-    padding: 0.2rem 0.6rem;
+    border: none;
+    padding: 0.4rem 0.8rem;
     border-radius: 12px;
-    font-size: 0.85rem;
-    margin-left: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
   }
-  .hidden { display: none; }
+  .store-item button:disabled { background: #ccc; cursor: not-allowed; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Math Olympics Practice Exam</h1>
-  <div class="stats" id="headerStats">Level 1 · 0 points</div>
+  <h1>Math Olympics Practice</h1>
+  <nav>
+    <button id="tabExam" class="active">Practice Exam</button>
+    <button id="tabStudy">My Study Space</button>
+  </nav>
 </header>
 
 <div class="container">
-  <div id="setupCard" class="card">
-    <h2>Begin Practice Exam</h2>
-    <p>Select your grade and category. Questions are generated to match the style and difficulty of the ACSI Math Olympics / International Math Competition (Computation and Reasoning categories for grades 3–8).</p>
-    
-    <label for="gradeSelect">Grade Level</label>
-    <select id="gradeSelect">
-      <option value="3">Grade 3</option>
-      <option value="4">Grade 4</option>
-      <option value="5">Grade 5</option>
-      <option value="6" selected>Grade 6</option>
-      <option value="7">Grade 7</option>
-      <option value="8">Grade 8</option>
-    </select>
-
-    <label for="categorySelect">Category</label>
-    <select id="categorySelect">
-      <option value="computation">Computation (accuracy & fluency)</option>
-      <option value="reasoning">Reasoning (problem-solving & logic)</option>
-    </select>
-
-    <p style="margin-top:1.2rem;"><strong>Your Progress:</strong> <span id="progressDisplay">Level 1 · 0 points</span></p>
-    <p style="font-size:0.9rem; color:#555;">Points are saved in your browser. Higher levels increase the difficulty of generated questions.</p>
-
-    <button id="beginBtn">Begin Practice Exam</button>
-    <button id="resetBtn" class="secondary" style="margin-left:0.5rem;">Reset Progress</button>
-  </div>
-
-  <div id="examCard" class="card hidden">
-    <div class="timer" id="timer">12:00</div>
-    <div id="questionsContainer"></div>
-    <button id="submitBtn">Submit Exam</button>
-  </div>
-
-  <div id="resultsCard" class="card hidden">
-    <div class="results">
-      <h2>Exam Results</h2>
-      <div class="score-big" id="scoreDisplay">0 / 20</div>
-      <p id="pointsEarned"></p>
-      <p id="levelUpMsg"></p>
-      <div id="reviewContainer" style="text-align:left; margin-top:1.5rem;"></div>
-      <button id="retryBtn">Take Another Exam</button>
+  <!-- Practice Exam Tab -->
+  <div id="examTab">
+    <div id="setupCard" class="card">
+      <h2>Begin Practice Exam</h2>
+      <p>Choose your grade and category. Questions match the style of the ACSI Math Olympics (Computation & Reasoning) for grades 3–8.</p>
+      <label for="gradeSelect">Grade Level</label>
+      <select id="gradeSelect">
+        <option value="3">Grade 3</option>
+        <option value="4">Grade 4</option>
+        <option value="5">Grade 5</option>
+        <option value="6" selected>Grade 6</option>
+        <option value="7">Grade 7</option>
+        <option value="8">Grade 8</option>
+      </select>
+      <label for="categorySelect">Category</label>
+      <select id="categorySelect">
+        <option value="computation">Computation</option>
+        <option value="reasoning">Reasoning</option>
+      </select>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-label" id="progressLabel">Level 1 · Ready to start!</div>
+      <button class="primary" id="beginBtn">Begin Practice Exam</button>
+      <button class="primary" id="resetBtn" style="background:#888; margin-left:0.5rem;">Reset Progress</button>
     </div>
+
+    <div id="examCard" class="card hidden">
+      <div class="timer" id="timer">12:00</div>
+      <div id="questionsContainer"></div>
+      <button class="primary" id="submitBtn">Submit Exam</button>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <div class="results">
+        <h2>Exam Results</h2>
+        <div class="score-big" id="scoreDisplay">0 / 20</div>
+        <p id="pointsEarned"></p>
+        <p id="levelUpMsg"></p>
+        <div id="reviewContainer" style="text-align:left; margin-top:1rem;"></div>
+        <button class="primary" id="retryBtn">Take Another Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Space Tab -->
+  <div id="studySpace">
+    <div class="card">
+      <h2>My Study Space</h2>
+      <p>Decorate your room! Answer questions in the practice exams to earn points for the store.</p>
+      <div class="room" id="room">
+        <div class="window"></div>
+        <div class="floor"></div>
+        <div class="item desk" id="deskItem" style="display:none;">🪑</div>
+        <div class="item chair" id="chairItem" style="display:none;">🪑</div>
+        <div class="item bed" id="bedItem" style="display:none;">🛏️</div>
+        <div class="item lamp" id="lampItem" style="display:none;">💡</div>
+        <div class="item poster" id="posterItem" style="display:none;">🖼️</div>
+      </div>
+      <div style="text-align:center; margin-top:1rem;">
+        <button class="store-btn" id="openStore">🛍️ Open Store</button>
+        <button class="primary" id="backToExam" style="margin-left:0.5rem;">Back to Practice Exams</button>
+      </div>
+      <div class="progress-wrap" style="margin-top:1rem;"><div class="progress-bar" id="studyProgressBar"></div></div>
+      <div class="progress-label" id="studyProgressLabel">Level 1</div>
+    </div>
+  </div>
+</div>
+
+<!-- Store Modal -->
+<div class="modal" id="storeModal">
+  <div class="modal-content">
+    <h2>Study Space Store</h2>
+    <p id="storePoints">You have points to spend!</p>
+    <div id="storeItems"></div>
+    <button class="primary" id="closeStore" style="width:100%; margin-top:1rem;">Close</button>
   </div>
 </div>
 
 <footer>
   Practice simulator for the ACSI Math Olympics / International Math Competition.<br>
-  Not affiliated with ACSI. Questions are randomly generated for practice only.
+  Not affiliated with ACSI. For fun practice only — designed for grades 3–6.
 </footer>
 
 <script>
-// Progress persistence via cookies
 function setCookie(name, value, days = 365) {
   const d = new Date();
   d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
@@ -193,31 +309,112 @@ function getCookie(name) {
   return null;
 }
 
-let progress = { points: 0, level: 1 };
+let progress = { points: 0, level: 1, spent: 0 };
+let inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null };
+
+const storeCatalog = [
+  { id: "desk1", type: "desk", name: "Simple Desk", emoji: "🪑", price: 30, style: "🪑" },
+  { id: "desk2", type: "desk", name: "Cool Gaming Desk", emoji: "🖥️", price: 60, style: "🖥️" },
+  { id: "desk3", type: "desk", name: "Wooden Study Desk", emoji: "🪵", price: 45, style: "🪵" },
+  { id: "chair1", type: "chair", name: "Comfy Chair", emoji: "🪑", price: 25, style: "🪑" },
+  { id: "chair2", type: "chair", name: "Swivel Chair", emoji: "💺", price: 40, style: "💺" },
+  { id: "chair3", type: "chair", name: "Bean Bag", emoji: "🛋️", price: 35, style: "🛋️" },
+  { id: "bed1", type: "bed", name: "Cozy Bed", emoji: "🛏️", price: 50, style: "🛏️" },
+  { id: "bed2", type: "bed", name: "Bunk Bed", emoji: "🛏️", price: 70, style: "🛏️" },
+  { id: "lamp1", type: "lamp", name: "Desk Lamp", emoji: "💡", price: 20, style: "💡" },
+  { id: "poster1", type: "poster", name: "Soccer Poster", emoji: "⚽", price: 25, style: "⚽" },
+  { id: "poster2", type: "poster", name: "Star Wars Poster", emoji: "⭐", price: 30, style: "⭐" },
+  { id: "poster3", type: "poster", name: "Lego Poster", emoji: "🧱", price: 25, style: "🧱" },
+  { id: "poster4", type: "poster", name: "Pretty Scenery", emoji: "🏞️", price: 20, style: "🏞️" }
+];
+
 function loadProgress() {
   const saved = getCookie("mathOlympicsProgress");
   if (saved) {
-    try { progress = JSON.parse(saved); } catch(e) {}
+    try {
+      const data = JSON.parse(saved);
+      progress = { ...progress, ...data.progress };
+      inventory = { ...inventory, ...data.inventory };
+    } catch(e) {}
   }
   updateProgressDisplay();
+  renderRoom();
 }
 function saveProgress() {
-  setCookie("mathOlympicsProgress", JSON.stringify(progress));
+  setCookie("mathOlympicsProgress", JSON.stringify({ progress, inventory }));
   updateProgressDisplay();
+  renderRoom();
 }
 function updateProgressDisplay() {
-  const text = `Level ${progress.level} · ${progress.points} points`;
-  document.getElementById("headerStats").textContent = text;
-  document.getElementById("progressDisplay").textContent = text;
+  const pointsInLevel = progress.points % 100;
+  const pct = Math.min(100, pointsInLevel);
+  const label = `Level ${progress.level} · Keep going!`;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = label;
+  document.getElementById("studyProgressBar").style.width = pct + "%";
+  document.getElementById("studyProgressLabel").textContent = label;
 }
 
-// Question generators
-function randInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+function renderRoom() {
+  const desk = document.getElementById("deskItem");
+  const chair = document.getElementById("chairItem");
+  const bed = document.getElementById("bedItem");
+  const lamp = document.getElementById("lampItem");
+  const poster = document.getElementById("posterItem");
+
+  desk.style.display = inventory.desk ? "block" : "none";
+  if (inventory.desk) desk.textContent = inventory.desk;
+
+  chair.style.display = inventory.chair ? "block" : "none";
+  if (inventory.chair) chair.textContent = inventory.chair;
+
+  bed.style.display = inventory.bed ? "block" : "none";
+  if (inventory.bed) bed.textContent = inventory.bed;
+
+  lamp.style.display = inventory.lamp ? "block" : "none";
+
+  poster.style.display = inventory.poster ? "block" : "none";
+  if (inventory.poster) poster.textContent = inventory.poster;
 }
-function gcd(a, b) {
-  return b === 0 ? a : gcd(b, a % b);
+
+function openStore() {
+  const modal = document.getElementById("storeModal");
+  const list = document.getElementById("storeItems");
+  const available = progress.points - progress.spent;
+  document.getElementById("storePoints").textContent = `You have ${available} points to spend.`;
+  list.innerHTML = "";
+  storeCatalog.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "store-item";
+    const owned = (item.type === "lamp" && inventory.lamp) ||
+                  (item.type !== "lamp" && inventory[item.type] === item.style);
+    div.innerHTML = `
+      <div>${item.emoji} ${item.name} <small>(${item.price} pts)</small></div>
+      <button ${owned || available < item.price ? "disabled" : ""} data-id="${item.id}">
+        ${owned ? "Owned" : "Buy"}
+      </button>
+    `;
+    list.appendChild(div);
+  });
+  list.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => buyItem(btn.dataset.id));
+  });
+  modal.classList.add("open");
 }
+function buyItem(id) {
+  const item = storeCatalog.find(i => i.id === id);
+  if (!item) return;
+  const available = progress.points - progress.spent;
+  if (available < item.price) return;
+  progress.spent += item.price;
+  if (item.type === "lamp") inventory.lamp = true;
+  else inventory[item.type] = item.style;
+  saveProgress();
+  openStore();
+}
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
 
 function generateComputation(grade, level) {
   const difficulty = grade + level - 1;
@@ -225,38 +422,30 @@ function generateComputation(grade, level) {
   for (let i = 0; i < 20; i++) {
     const type = randInt(1, 4);
     let problem = "", answer = 0;
-    if (type === 1) { // Addition / Subtraction
-      const a = randInt(10 * difficulty, 100 * difficulty);
-      const b = randInt(10 * difficulty, 50 * difficulty);
-      if (Math.random() > 0.4) {
-        problem = `${a} + ${b}`;
-        answer = a + b;
-      } else {
-        problem = `${a + b} - ${b}`;
-        answer = a;
-      }
-    } else if (type === 2) { // Multiplication
-      const a = randInt(2, Math.min(12 + level, 20));
-      const b = randInt(2, Math.min(12 + difficulty, 25));
-      problem = `${a} × ${b}`;
-      answer = a * b;
-    } else if (type === 3 && grade >= 4) { // Fractions (simple)
-      const n1 = randInt(1, 8), d1 = randInt(2, 9);
-      const n2 = randInt(1, 8), d2 = randInt(2, 9);
+    if (type === 1) {
+      const a = randInt(10 * difficulty, 80 * difficulty);
+      const b = randInt(5 * difficulty, 40 * difficulty);
+      if (Math.random() > 0.4) { problem = `${a} + ${b}`; answer = a + b; }
+      else { problem = `${a + b} - ${b}`; answer = a; }
+    } else if (type === 2) {
+      const a = randInt(2, Math.min(12 + level, 18));
+      const b = randInt(2, Math.min(12 + difficulty, 20));
+      problem = `${a} × ${b}`; answer = a * b;
+    } else if (type === 3 && grade >= 4) {
+      const n1 = randInt(1, 6), d1 = randInt(2, 8);
+      const n2 = randInt(1, 6), d2 = randInt(2, 8);
       const g = gcd(n1 * d2 + n2 * d1, d1 * d2);
       problem = `${n1}/${d1} + ${n2}/${d2}`;
       answer = `${(n1*d2 + n2*d1)/g}/${(d1*d2)/g}`;
-    } else if (type === 4 && grade >= 5) { // Decimals
-      const a = (randInt(10, 50 * difficulty) / 10).toFixed(1);
+    } else if (type === 4 && grade >= 5) {
+      const a = (randInt(10, 40 * difficulty) / 10).toFixed(1);
       const b = (randInt(10, 30 * difficulty) / 10).toFixed(1);
       problem = `${a} + ${b}`;
       answer = (parseFloat(a) + parseFloat(b)).toFixed(1);
     } else {
-      // Fallback
-      const a = randInt(5, 20 + difficulty);
-      const b = randInt(2, 10);
-      problem = `${a} × ${b}`;
-      answer = a * b;
+      const a = randInt(5, 15 + difficulty);
+      const b = randInt(2, 8);
+      problem = `${a} × ${b}`; answer = a * b;
     }
     q.push({ text: problem + " = ?", answer: String(answer).replace(/\s/g, "") });
   }
@@ -267,32 +456,27 @@ function generateReasoning(grade, level) {
   const difficulty = grade + level - 1;
   const q = [];
   for (let i = 0; i < 20; i++) {
-    const type = randInt(1, 5);
+    const type = randInt(1, 4);
     let text = "", answer = "";
-    if (type === 1) { // Sequence / pattern
+    if (type === 1) {
       const start = randInt(1, 5);
-      const step = randInt(2, 4 + level);
+      const step = randInt(2, 3 + level);
       const seq = [];
       for (let j = 0; j < 5; j++) seq.push(start + j * step);
       text = `Find the next number: ${seq.join(", ")}, ___`;
       answer = String(start + 5 * step);
-    } else if (type === 2) { // Word problem - total
-      const a = randInt(10, 30 + difficulty * 5);
-      const b = randInt(5, 20 + difficulty * 3);
-      text = `There are ${a} books on one shelf and ${b} on another. How many books are there in total?`;
+    } else if (type === 2) {
+      const a = randInt(8, 25 + difficulty * 4);
+      const b = randInt(4, 15 + difficulty * 2);
+      text = `There are ${a} stickers in one pack and ${b} in another. How many stickers total?`;
       answer = String(a + b);
-    } else if (type === 3 && grade >= 4) { // Difference / comparison
-      const larger = randInt(20, 50 + difficulty * 5);
-      const diff = randInt(5, 15 + level);
-      text = `One number is ${diff} more than another. Their sum is ${larger * 2 + diff}. What is the smaller number?`;
-      answer = String(larger);
-    } else if (type === 4) { // Multi-step
-      const x = randInt(3, 8 + level);
-      const y = randInt(2, 6);
-      text = `A number is multiplied by ${x}, then ${y} is added. The result is ${x * 5 + y}. What was the original number?`;
-      answer = "5";
-    } else { // Simple average or percent-like
-      const nums = [randInt(10,30), randInt(10,30), randInt(10,30)];
+    } else if (type === 3) {
+      const x = randInt(3, 7 + level);
+      const y = randInt(2, 5);
+      text = `A number is multiplied by ${x}, then ${y} is added. The result is ${x * 4 + y}. What was the original number?`;
+      answer = "4";
+    } else {
+      const nums = [randInt(8,25), randInt(8,25), randInt(8,25)];
       const sum = nums.reduce((a,b)=>a+b,0);
       text = `What is the average of ${nums.join(", ")}?`;
       answer = String(Math.round(sum / 3));
@@ -304,7 +488,7 @@ function generateReasoning(grade, level) {
 
 let currentQuestions = [];
 let timerInterval = null;
-let timeLeft = 720; // 12 minutes
+let timeLeft = 720;
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
@@ -336,10 +520,7 @@ function startExam() {
   timerInterval = setInterval(() => {
     timeLeft--;
     updateTimer();
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      submitExam();
-    }
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitExam(); }
   }, 1000);
 }
 
@@ -352,6 +533,7 @@ function updateTimer() {
 function submitExam() {
   if (timerInterval) clearInterval(timerInterval);
   let correct = 0;
+  let answered = 0;
   const inputs = document.querySelectorAll(".answer-input");
   const review = document.getElementById("reviewContainer");
   review.innerHTML = "<h3>Review</h3>";
@@ -361,6 +543,7 @@ function submitExam() {
     const userAns = input.value.trim().replace(/\s/g, "");
     const correctAns = currentQuestions[idx].answer;
     const isCorrect = userAns === correctAns;
+    if (userAns !== "") answered++;
     if (isCorrect) correct++;
     const p = document.createElement("p");
     p.innerHTML = `<strong>Q${idx+1}:</strong> ${currentQuestions[idx].text}<br>
@@ -369,22 +552,21 @@ function submitExam() {
     review.appendChild(p);
   });
 
-  const pointsEarned = correct;
+  // Award points for every answered question (right or wrong)
+  const pointsEarned = answered * 5 + correct * 2;
   progress.points += pointsEarned;
   const oldLevel = progress.level;
-  // Level up every 100 points (adjustable)
   progress.level = Math.floor(progress.points / 100) + 1;
   saveProgress();
 
   document.getElementById("scoreDisplay").textContent = `${correct} / 20`;
-  document.getElementById("pointsEarned").textContent = `You earned ${pointsEarned} points.`;
+  document.getElementById("pointsEarned").textContent = `Great effort! You earned points for answering ${answered} questions.`;
   const levelMsg = document.getElementById("levelUpMsg");
   if (progress.level > oldLevel) {
-    levelMsg.textContent = `🎉 Level up! You are now Level ${progress.level}. Questions will be more challenging.`;
+    levelMsg.textContent = `🎉 Level up! You are now Level ${progress.level}.`;
     levelMsg.style.color = "#2e7d32";
   } else {
-    levelMsg.textContent = `Current level: ${progress.level}`;
-    levelMsg.style.color = "";
+    levelMsg.textContent = "";
   }
 
   document.getElementById("examCard").classList.add("hidden");
@@ -392,13 +574,38 @@ function submitExam() {
 }
 
 function resetProgress() {
-  if (confirm("Reset all points and level? This cannot be undone.")) {
-    progress = { points: 0, level: 1 };
+  if (confirm("Reset all progress and decorations? This cannot be undone.")) {
+    progress = { points: 0, level: 1, spent: 0 };
+    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null };
     saveProgress();
   }
 }
 
-// Event listeners
+// Tabs
+document.getElementById("tabExam").addEventListener("click", () => {
+  document.getElementById("examTab").style.display = "block";
+  document.getElementById("studySpace").style.display = "none";
+  document.getElementById("tabExam").classList.add("active");
+  document.getElementById("tabStudy").classList.remove("active");
+});
+document.getElementById("tabStudy").addEventListener("click", () => {
+  document.getElementById("examTab").style.display = "none";
+  document.getElementById("studySpace").style.display = "block";
+  document.getElementById("tabStudy").classList.add("active");
+  document.getElementById("tabExam").classList.remove("active");
+  renderRoom();
+});
+document.getElementById("backToExam").addEventListener("click", () => {
+  document.getElementById("tabExam").click();
+});
+
+// Store
+document.getElementById("openStore").addEventListener("click", openStore);
+document.getElementById("closeStore").addEventListener("click", () => {
+  document.getElementById("storeModal").classList.remove("open");
+});
+
+// Exam controls
 document.getElementById("beginBtn").addEventListener("click", startExam);
 document.getElementById("submitBtn").addEventListener("click", submitExam);
 document.getElementById("retryBtn").addEventListener("click", () => {

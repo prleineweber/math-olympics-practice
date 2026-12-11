@@ -101,6 +101,7 @@
   footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #666; }
 
   #studySpace { display: none; }
+  .room-layer { position: absolute; object-fit: contain; filter: drop-shadow(3px 5px 6px rgba(0,0,0,0.35)); z-index: 4; pointer-events: none; mix-blend-mode: multiply; }
   .doorway-view {
     width: 100%; max-width: 900px; height: 560px; margin: 1rem auto;
     position: relative;
@@ -233,7 +234,15 @@
     <div class="card">
       <h2>My Study Space</h2>
       <p>Looking in from the doorway — realistic CGI bedroom. Buy items in the store to furnish it!</p>
-      <div class="doorway-view" id="room"></div>
+      <div class="doorway-view" id="room">
+        <img id="layerDesk" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-desk.jpg" style="display:none; bottom:15%; left:5%; width:28%;">
+        <img id="layerChair" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-desk.jpg" style="display:none; bottom:8%; left:20%; width:14%;">
+        <img id="layerBed" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bed.jpg" style="display:none; bottom:12%; right:4%; width:34%;">
+        <img id="layerLamp" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-lamp.jpg" style="display:none; bottom:35%; left:8%; width:10%;">
+        <img id="layerStuffed" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bear.jpg" style="display:none; bottom:28%; right:12%; width:14%;">
+        <img id="layerPoster" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster.jpg" style="display:none; top:10%; left:6%; width:16%;">
+        <img id="layerLights" class="room-layer" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-lights.jpg" style="display:none; top:2%; left:10%; width:80%;">
+      </div>
       <div style="text-align:center; margin-top:1rem;">
         <button class="store-btn" id="openStore">🛍️ Open Store</button>
         <button class="primary" id="backToExam" style="margin-left:0.5rem;">Back to Practice Exams</button>
@@ -428,34 +437,36 @@ function updateProgressDisplay() {
 function renderRoom() {
   const room = document.getElementById("room");
   if (!room) return;
-  const hasDesk = !!inventory.desk;
-  const hasChair = !!inventory.chair;
-  const hasBed = !!inventory.bed;
-  const hasLamp = !!inventory.lamp;
-  const stuffedItem = inventory.stuffed ? storeCatalog.find(i => i.id === inventory.stuffed) : null;
-  const posterItem = inventory.poster ? storeCatalog.find(i => i.id === inventory.poster) : null;
-  const hasLights = !!inventory.lights;
-  const stuffedKey = stuffedItem ? stuffedItem.roomKey : null;
-  const posterKey = posterItem ? posterItem.roomKey : null;
-  let bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg";
-  // Priority: lights > stuffed > posters > furniture
-  if (hasLights) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg";
-  else if (stuffedKey === "bed-bear") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-bear.jpg";
-  else if (stuffedKey === "bed-squish") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-squish.jpg";
-  else if (stuffedKey === "bed-dino") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-dino.jpg";
-  else if (posterKey === "poster-scenery") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg";
-  else if (posterKey === "poster-batman") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman.jpg";
-  else if (posterKey === "poster-mcs") bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs.jpg";
-  else if (hasDesk && hasChair && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg";
-  else if (hasDesk && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed.jpg";
-  else if (hasDesk && hasChair) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg";
-  else if (hasDesk && hasLamp) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg";
-  else if (hasDesk) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg";
-  else if (hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg";
-  room.style.backgroundImage = `url("${bg}")`;
+  // Always use base room background
+  room.style.backgroundImage = "url(https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg)";
   room.style.backgroundSize = "cover";
   room.style.backgroundPosition = "center";
-  // Status indicator
+  // Show/hide layers
+  const show = (id, visible, src) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = visible ? "block" : "none";
+    if (visible && src) el.src = src;
+  };
+  show("layerDesk", !!inventory.desk);
+  show("layerChair", !!inventory.chair);
+  show("layerBed", !!inventory.bed);
+  show("layerLamp", !!inventory.lamp);
+  // Stuffed animal
+  const stuffedItem = inventory.stuffed ? storeCatalog.find(i => i.id === inventory.stuffed) : null;
+  let stuffedSrc = null;
+  if (stuffedItem) {
+    if (stuffedItem.id === "stuffedBear") stuffedSrc = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-bear.jpg";
+    else if (stuffedItem.id === "stuffedSquish") stuffedSrc = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-squish.jpg";
+    else if (stuffedItem.id === "stuffedDino") stuffedSrc = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-dino.jpg";
+  }
+  show("layerStuffed", !!stuffedSrc, stuffedSrc);
+  // Poster
+  const posterItem = inventory.poster ? storeCatalog.find(i => i.id === inventory.poster) : null;
+  show("layerPoster", !!posterItem, posterItem ? "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/item-poster.jpg" : null);
+  // Lights
+  show("layerLights", !!inventory.lights);
+  // Status
   let status = document.getElementById("roomStatus");
   if (!status) {
     status = document.createElement("div");
@@ -464,12 +475,12 @@ function renderRoom() {
     room.parentNode.insertBefore(status, room.nextSibling);
   }
   const owned = [];
-  if (hasDesk) owned.push("desk");
-  if (hasChair) owned.push("chair");
-  if (hasBed) owned.push("bed");
-  if (hasLamp) owned.push("lamp");
-  if (hasPoster) owned.push("poster");
+  if (inventory.desk) owned.push("desk");
+  if (inventory.chair) owned.push("chair");
+  if (inventory.bed) owned.push("bed");
+  if (inventory.lamp) owned.push("lamp");
   if (inventory.stuffed) owned.push("stuffed");
+  if (inventory.poster) owned.push("poster");
   if (inventory.lights) owned.push("lights");
   status.textContent = owned.length ? "Room has: " + owned.join(", ") : "Room is empty — buy items in the store!";
 }

@@ -343,7 +343,7 @@ let gender = "male";
 let progress = { points: 0, level: 1, spent: 0 };
 let inventory = {
   desk: null, chair: null, bed: null, lamp: false, poster: null,
-  toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false, ball: null
+  toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false, ball: null, switch: false
 };
 const mcsSvg = `<svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="80" height="80" rx="12" fill="#e53935" stroke="#fff" stroke-width="6"/><path d="M25 35 L50 60 L75 35 L75 70 L50 90 L25 70 Z" fill="#fff"/><polygon points="50,18 62,35 38,35" fill="#fff"/><text x="50" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#e53935" font-family="Arial,sans-serif">M</text></svg>`;
 
@@ -361,6 +361,7 @@ const storeCatalog = [
   { id: "posterMessi", type: "poster", name: "Messi Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-messi.jpg", roomKey: "poster-messi" },
   { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs-real.jpg", roomKey: "poster-mcs" },
   { id: "lights1", type: "lights", name: "LED Ceiling Lights", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", roomKey: "led" },
+  { id: "switch1", type: "switch", name: "Gaming Console Dock", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-switch.jpg", roomKey: "switch" },
   { id: "ballSoccer", type: "ball", name: "Soccer Ball", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-soccer.jpg", roomKey: "ball-soccer" },
   { id: "ballFootball", type: "ball", name: "Football", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-football.jpg", roomKey: "ball-football" },
   { id: "ballBasketball", type: "ball", name: "Basketball", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-basketball.jpg", roomKey: "ball-basketball" }
@@ -455,6 +456,12 @@ function renderRoom() {
   const ball = inventory.ball || "";
 
   const scenes = [
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-switch.jpg", switch:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-switch.jpg", desk:1, switch:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed-switch.jpg", bed:1, switch:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed-switch.jpg", desk:1, bed:1, switch:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-batman-switch.jpg", posterBatman:1, switch:1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-soccer-switch.jpg", ballSoccer:1, switch:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-batman-soccer.jpg", posterBatman:1, ballSoccer:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-batman-football.jpg", posterBatman:1, ballFootball:1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-messi-soccer.jpg", posterMessi:1, ballSoccer:1 },
@@ -504,7 +511,7 @@ function renderRoom() {
     desk: hasDesk, chair: hasChair, bed: hasBed, lamp: hasLamp, lights: hasLights,
     bear: stuffed === "stuffedBear", squish: stuffed === "stuffedSquish", dino: stuffed === "stuffedDino",
     posterBatman: poster === "posterBatman", posterMessi: poster === "posterMessi", posterMCS: poster === "posterMCS",
-    ballSoccer: ball === "ballSoccer", ballFootball: ball === "ballFootball", ballBasketball: ball === "ballBasketball"
+    ballSoccer: ball === "ballSoccer", ballFootball: ball === "ballFootball", ballBasketball: ball === "ballBasketball", switch: !!inventory.switch
   };
 
   let best = scenes[scenes.length - 1];
@@ -529,6 +536,7 @@ function renderRoom() {
 function getOwnedItem(type) {
   if (type === "lamp") return inventory.lamp ? storeCatalog.find(i => i.type === "lamp") : null;
   if (type === "lights") return inventory.lights ? storeCatalog.find(i => i.type === "lights") : null;
+  if (type === "switch") return inventory.switch ? storeCatalog.find(i => i.type === "switch") : null;
   const ownedId = inventory[type];
   if (!ownedId) return null;
   return storeCatalog.find(i => i.id === ownedId) || null;
@@ -588,6 +596,7 @@ function buyItem(id) {
   progress.spent += item.price;
   if (item.type === "lamp") inventory.lamp = true;
   else if (item.type === "lights") inventory.lights = true;
+  else if (item.type === "switch") inventory.switch = true;
   else inventory[item.type] = item.id;
   saveProgress();
   renderRoom();
@@ -602,6 +611,7 @@ function sellItem(id) {
   progress.spent = Math.max(0, progress.spent - refund);
   if (item.type === "lamp") inventory.lamp = false;
   else if (item.type === "lights") inventory.lights = false;
+  else if (item.type === "switch") inventory.switch = false;
   else inventory[item.type] = null;
   saveProgress();
   renderRoom();
@@ -847,7 +857,7 @@ function submitExam() {
 function resetProgress() {
   if (confirm("Reset all progress and decorations for this user? This cannot be undone.")) {
     progress = { points: 0, level: 1, spent: 0 };
-    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false, ball: null };
+    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null, stuffed: null, lights: false, ball: null, switch: false };
     saveProgress();
   }
 }

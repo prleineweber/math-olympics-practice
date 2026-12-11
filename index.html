@@ -73,65 +73,24 @@
     margin-top: 1rem;
   }
   button.primary:hover { filter: brightness(1.1); }
-  .gender-select {
-    text-align: center;
-    margin-bottom: 1rem;
-  }
+  .gender-select { text-align: center; margin-bottom: 1rem; }
   .gender-select button {
-    margin: 0 0.5rem;
-    padding: 0.5rem 1.2rem;
-    border-radius: 20px;
-    border: 2px solid #5dade2;
-    background: white;
-    cursor: pointer;
-    font-weight: 600;
+    margin: 0 0.5rem; padding: 0.5rem 1.2rem; border-radius: 20px;
+    border: 2px solid #5dade2; background: white; cursor: pointer; font-weight: 600;
   }
-  .gender-select button.active {
-    background: #5dade2;
-    color: white;
-  }
-  .progress-wrap {
-    margin: 0.5rem 0 0.3rem;
-    background: #e9ecef;
-    border-radius: 20px;
-    height: 22px;
-    overflow: hidden;
-  }
-  .progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #5dade2, #48c9b0);
-    width: 0%;
-    transition: width 0.4s ease;
-    border-radius: 20px;
-  }
+  .gender-select button.active { background: #5dade2; color: white; }
+  .progress-wrap { margin: 0.5rem 0 0.3rem; background: #e9ecef; border-radius: 20px; height: 22px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #5dade2, #48c9b0); width: 0%; transition: width 0.4s ease; border-radius: 20px; }
   .progress-label { font-size: 0.95rem; text-align: center; margin: 0.2rem 0 1rem; color: #333; font-weight: 600; }
-  .character-area {
-    text-align: center;
-    margin: 0.5rem 0 0.8rem;
-    min-height: 90px;
-  }
-  .character {
-    font-size: 4.2rem;
-    display: inline-block;
-    line-height: 1;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
-  }
+  .character-area { text-align: center; margin: 0.5rem 0 0.8rem; min-height: 90px; }
+  .character { font-size: 4.2rem; display: inline-block; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15)); }
   .pets { font-size: 2.2rem; margin-left: 0.6rem; }
   .timer { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-align: center; margin: 1rem 0; }
-  .status-bar {
-    display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 1rem 0;
-  }
-  .status-dot {
-    width: 28px; height: 28px; border-radius: 50%; background: #ddd;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem; font-weight: bold; color: white;
-  }
+  .status-bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+  .status-dot { width: 28px; height: 28px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: white; }
   .status-dot.correct { background: var(--correct); }
   .status-dot.wrong { background: var(--wrong); }
-  .question {
-    margin: 1rem 0; padding: 1rem; background: #f8fbff;
-    border-radius: 12px; border-left: 5px solid var(--secondary);
-  }
+  .question { margin: 1rem 0; padding: 1rem; background: #f8fbff; border-radius: 12px; border-left: 5px solid var(--secondary); }
   .question-num { font-weight: bold; color: var(--primary); }
   .answer-input { margin-top: 0.5rem; width: 200px; }
   .feedback { margin-top: 0.4rem; font-weight: 600; }
@@ -143,84 +102,82 @@
 
   #studySpace { display: none; }
   .doorway-view {
-    width: 100%;
-    max-width: 780px;
-    height: 480px;
-    margin: 1rem auto;
+    width: 100%; max-width: 800px; height: 500px; margin: 1rem auto;
     position: relative;
-    background: radial-gradient(circle at 50% 30%, #e3f2fd 0%, #90caf9 40%, #64b5f6 100%);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.18), inset 0 0 80px rgba(255,255,255,0.2);
-    border: 12px solid #3e2723;
-    perspective: 800px;
+    background: linear-gradient(180deg, #4fc3f7 0%, #81d4fa 25%, #bbdefb 45%, #e3f2fd 55%, #cfd8dc 70%, #90a4ae 100%);
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.2), inset 0 0 100px rgba(255,255,255,0.15);
+    border: 14px solid #3e2723;
   }
-  .room-wall {
-    position: absolute; top: 0; left: 0; right: 0; height: 300px;
-    background: linear-gradient(180deg, #bbdefb 0%, #90caf9 60%, #64b5f6 100%);
+  .ceiling {
+    position: absolute; top: 0; left: 0; right: 0; height: 90px;
+    background: linear-gradient(#29b6f6, #4fc3f7);
   }
   .snowflakes {
-    position: absolute; top: 8px; left: 0; right: 0;
-    font-size: 1.6rem; text-align: center; letter-spacing: 18px; opacity: 0.7;
-    animation: float 8s ease-in-out infinite;
+    position: absolute; top: 12px; left: 0; right: 0;
+    font-size: 1.8rem; text-align: center; letter-spacing: 22px; opacity: 0.85;
+    animation: float 10s ease-in-out infinite;
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(8px); }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+  .room-wall {
+    position: absolute; top: 90px; left: 0; right: 0; height: 250px;
+    background: linear-gradient(180deg, #64b5f6 0%, #90caf9 50%, #bbdefb 100%);
   }
   .room-floor {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 190px;
-    background: linear-gradient(to top, #90a4ae, #b0bec5 40%, #cfd8dc);
-    background-image: repeating-linear-gradient(90deg, transparent 0 50px, rgba(0,0,0,0.04) 50px 52px);
+    position: absolute; bottom: 0; left: 0; right: 0; height: 160px;
+    background: linear-gradient(to top, #78909c, #90a4ae 30%, #b0bec5);
+    background-image: repeating-linear-gradient(90deg, transparent 0 48px, rgba(0,0,0,0.05) 48px 50px);
   }
   .window-scene {
-    position: absolute; top: 55px; right: 55px;
-    width: 160px; height: 130px;
-    background: linear-gradient(#81d4fa, #4fc3f7 50%, #66bb6a 50%);
-    border: 10px solid #4e342e; border-radius: 6px;
-    box-shadow: 0 0 20px rgba(255,255,255,0.4), inset 0 0 20px rgba(255,255,255,0.3);
+    position: absolute; top: 130px; right: 50px;
+    width: 170px; height: 140px;
+    background: linear-gradient(#81d4fa, #4fc3f7 45%, #66bb6a 45%);
+    border: 12px solid #4e342e; border-radius: 8px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.5), inset 0 0 25px rgba(255,255,255,0.4);
   }
-  .item {
-    position: absolute;
-    font-size: 3rem;
-    filter: drop-shadow(3px 5px 4px rgba(0,0,0,0.25));
-    transition: transform 0.3s;
-  }
-  .item:hover { transform: scale(1.08); }
-  .desk-spot { bottom: 115px; left: 55px; font-size: 3.6rem; }
-  .chair-spot { bottom: 85px; left: 140px; font-size: 2.8rem; }
-  .bed-spot { bottom: 100px; right: 35px; font-size: 3.4rem; }
-  .lamp-spot { bottom: 170px; left: 25px; font-size: 2.4rem; }
+  .item { position: absolute; filter: drop-shadow(4px 6px 5px rgba(0,0,0,0.3)); transition: transform 0.3s; }
+  .item:hover { transform: scale(1.1); }
+  .desk-spot { bottom: 130px; left: 50px; font-size: 4rem; }
+  .chair-spot { bottom: 95px; left: 145px; font-size: 3rem; }
+  .bed-spot { bottom: 110px; right: 30px; font-size: 3.8rem; }
+  .lamp-spot { bottom: 185px; left: 20px; font-size: 2.6rem; }
   .poster-spot {
-    top: 55px; left: 35px; font-size: 2.6rem;
-    background: white; padding: 8px; border-radius: 8px;
-    border: 4px solid #263238; box-shadow: 4px 4px 0 rgba(0,0,0,0.12);
+    top: 110px; left: 30px; font-size: 2.8rem;
+    background: white; padding: 10px; border-radius: 10px;
+    border: 5px solid #263238; box-shadow: 5px 5px 0 rgba(0,0,0,0.15);
+    min-width: 70px; text-align: center;
   }
-  .toy-desk { bottom: 160px; left: 105px; font-size: 2rem; }
-  .toy-floor1 { bottom: 25px; left: 210px; font-size: 1.9rem; }
-  .toy-floor2 { bottom: 20px; right: 110px; font-size: 1.9rem; }
+  .mcs-poster {
+    background: #c62828; color: white; font-weight: 900; font-size: 1.4rem;
+    padding: 12px 8px; border-radius: 8px; border: 4px solid white;
+    box-shadow: 4px 4px 0 #b71c1c; letter-spacing: 1px;
+  }
+  .toy-desk { bottom: 175px; left: 110px; font-size: 2.2rem; }
+  .toy-floor1 { bottom: 20px; left: 220px; font-size: 2rem; }
+  .toy-floor2 { bottom: 15px; right: 100px; font-size: 2rem; }
   .store-btn {
     background: var(--fun); color: #333; border: none;
-    padding: 0.7rem 1.4rem; border-radius: 20px;
-    font-weight: 700; cursor: pointer; font-size: 1.05rem;
+    padding: 0.7rem 1.4rem; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 1.05rem;
   }
-  .modal {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.5); z-index: 100;
-    align-items: center; justify-content: center;
-  }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; }
   .modal.open { display: flex; }
   .modal-content {
-    background: white; border-radius: 20px; padding: 1.5rem;
-    max-width: 560px; width: 90%; max-height: 80vh; overflow-y: auto;
+    background: white; border-radius: 20px; padding: 1.5rem 1.5rem 1.5rem;
+    max-width: 580px; width: 92%; max-height: 82vh; overflow-y: auto; position: relative;
   }
+  .close-x {
+    position: absolute; top: 12px; right: 16px; font-size: 1.8rem; cursor: pointer;
+    color: #666; font-weight: bold; line-height: 1; background: none; border: none;
+  }
+  .close-x:hover { color: #333; }
   .store-item {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 0.8rem; border-bottom: 1px solid #eee;
+    padding: 1rem 0.5rem; border-bottom: 1px solid #eee;
   }
+  .store-preview { font-size: 2.8rem; margin-right: 0.8rem; }
   .store-item button {
     background: var(--secondary); color: white; border: none;
-    padding: 0.4rem 0.8rem; border-radius: 12px; cursor: pointer; font-weight: 600;
+    padding: 0.5rem 1rem; border-radius: 12px; cursor: pointer; font-weight: 600;
   }
   .store-item button:disabled { background: #ccc; cursor: not-allowed; }
   .review-item { margin: 0.8rem 0; padding: 0.8rem; background: #fff8f0; border-radius: 10px; }
@@ -299,10 +256,11 @@
   <div id="studySpace">
     <div class="card">
       <h2>My Study Space</h2>
-      <p>Looking in from the doorway — CGI-style Frozen bedroom!</p>
+      <p>Looking in from the doorway — closer to the Frozen bedroom style!</p>
       <div class="doorway-view" id="room">
-        <div class="room-wall"></div>
+        <div class="ceiling"></div>
         <div class="snowflakes">❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️</div>
+        <div class="room-wall"></div>
         <div class="room-floor"></div>
         <div class="window-scene"></div>
         <div class="item desk-spot" id="deskItem" style="display:none;">🪑</div>
@@ -326,6 +284,7 @@
 
 <div class="modal" id="storeModal">
   <div class="modal-content">
+    <button class="close-x" id="closeX">×</button>
     <h2>Study Space Store</h2>
     <p id="storePoints">You have points to spend!</p>
     <div id="storeItems"></div>
@@ -388,6 +347,7 @@ const storeCatalog = [
   { id: "poster2", type: "poster", name: "Star Wars Poster", emoji: "⭐", price: 30, style: "⭐" },
   { id: "poster3", type: "poster", name: "Lego Poster", emoji: "🧱", price: 25, style: "🧱" },
   { id: "poster4", type: "poster", name: "Pretty Scenery", emoji: "🏞️", price: 20, style: "🏞️" },
+  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", emoji: "MCS", price: 35, style: "MCS" },
   { id: "toy1", type: "toyDesk", name: "Lego Set", emoji: "🧱", price: 35, style: "🧱" },
   { id: "toy2", type: "toyDesk", name: "Block Tower", emoji: "🗼", price: 30, style: "🗼" },
   { id: "toy3", type: "toyFloor1", name: "Soccer Ball", emoji: "⚽", price: 20, style: "⚽" },
@@ -473,11 +433,17 @@ function updateProgressDisplay() {
 }
 
 function renderRoom() {
-  const setItem = (id, value) => {
+  const setItem = (id, value, isMCS = false) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.style.display = value ? "block" : "none";
-    if (value) el.textContent = value;
+    if (value) {
+      if (value === "MCS") {
+        el.innerHTML = '<div class="mcs-poster">MCS</div>';
+      } else {
+        el.textContent = value;
+      }
+    }
   };
   setItem("deskItem", inventory.desk);
   setItem("chairItem", inventory.chair);
@@ -501,8 +467,9 @@ function openStore() {
     let owned = false;
     if (item.type === "lamp") owned = inventory.lamp;
     else owned = inventory[item.type] === item.style;
+    const preview = item.style === "MCS" ? '<span class="mcs-poster" style="font-size:1.2rem;padding:6px 10px;">MCS</span>' : `<span class="store-preview">${item.emoji}</span>`;
     div.innerHTML = `
-      <div>${item.emoji} ${item.name} <small>(${item.price} pts)</small></div>
+      <div style="display:flex;align-items:center;">${preview}<div>${item.name} <small>(${item.price} pts)</small></div></div>
       <button ${owned || available < item.price ? "disabled" : ""} data-id="${item.id}">
         ${owned ? "Owned" : "Buy"}
       </button>
@@ -622,7 +589,7 @@ let timeLeft = 480;
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
-  const category = document.getElementById("categorySelect").value;
+  const category = document.getElementById("categorySelect").value);
   currentQuestions = category === "computation"
     ? generateComputation(grade, progress.level)
     : generateReasoning(grade, progress.level);
@@ -858,6 +825,9 @@ document.getElementById("backToExam").addEventListener("click", () => {
 
 document.getElementById("openStore").addEventListener("click", openStore);
 document.getElementById("closeStore").addEventListener("click", () => {
+  document.getElementById("storeModal").classList.remove("open");
+});
+document.getElementById("closeX").addEventListener("click", () => {
   document.getElementById("storeModal").classList.remove("open");
 });
 

@@ -220,9 +220,6 @@
       <button class="primary" id="beginBtn">Begin Practice Exam</button>
       <button class="primary" id="resetBtn" style="background:#888; margin-left:0.5rem;">Reset Progress</button>
       <div style="margin-top:1rem;">
-        <button class="primary" id="exportBtn" style="background:#555;">Export Progress</button>
-        <button class="primary" id="importBtn" style="background:#555; margin-left:0.5rem;">Import Progress</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;">
       </div>
     </div>
 
@@ -884,10 +881,7 @@ document.getElementById("closeX").addEventListener("click", () => {
 
 document.getElementById("beginBtn").addEventListener("click", startExam);
 document.getElementById("customizeBtn").addEventListener("click", () => {
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-  document.querySelector('[data-tab="study"]').classList.add("active");
-  document.getElementById("study").classList.add("active");
+  document.getElementById("tabStudy").click();
 });
 document.getElementById("submitBtn").addEventListener("click", submitExam);
 document.getElementById("retryBtn").addEventListener("click", () => {
@@ -895,11 +889,9 @@ document.getElementById("retryBtn").addEventListener("click", () => {
   document.getElementById("setupCard").classList.remove("hidden");
 });
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
-document.getElementById("exportBtn").addEventListener("click", exportProgress);
-document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
-document.getElementById("importFile").addEventListener("change", (e) => {
-  if (e.target.files[0]) importProgress(e.target.files[0]);
-});
+
+
+
 
 const savedUser = localStorage.getItem("mathOlympicsUser");
 if (savedUser && savedUser !== "guest") {

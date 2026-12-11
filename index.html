@@ -346,7 +346,7 @@ const storeCatalog = [
   { id: "posterScenery", type: "poster", name: "Scenery Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-scenery.jpg", roomKey: "poster-scenery" },
   { id: "posterBatman", type: "poster", name: "Batman Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman2.jpg", roomKey: "poster-batman" },
   { id: "posterMessi", type: "poster", name: "Messi Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-messi.jpg", roomKey: "poster-messi" },
-  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs2.jpg", roomKey: "poster-mcs" },
+  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs-real.jpg", roomKey: "poster-mcs" },
   { id: "lights1", type: "lights", name: "LED Ceiling Lights", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-led.jpg", roomKey: "led" },
   { id: "ballSoccer", type: "ball", name: "Soccer Ball", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-soccer.jpg", roomKey: "ball-soccer" },
   { id: "ballFootball", type: "ball", name: "Football", price: 0, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-football.jpg", roomKey: "ball-football" },
@@ -446,9 +446,12 @@ function renderRoom() {
 
   // List of available integrated renders with what they contain
   const scenes = [
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed-lights.jpg", desk: 1, bed: 1, lights: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lights.jpg", desk: 1, lights: 1 },
+    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs-real.jpg", posterMCS: 1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-batman2.jpg", posterBatman: 1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-messi.jpg", posterMessi: 1 },
-    { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs2.jpg", posterMCS: 1 },
+    
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-soccer.jpg", ballSoccer: 1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-football.jpg", ballFootball: 1 },
     { url: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-ball-basketball.jpg", ballBasketball: 1 },

@@ -102,31 +102,89 @@
 
   #studySpace { display: none; }
   .doorway-view {
-    width: 100%; max-width: 900px; height: 560px; margin: 1rem auto;
+    width: 100%; max-width: 820px; height: 520px; margin: 1rem auto;
     position: relative;
-    background: url("https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg") center/cover no-repeat;
-    border-radius: 16px; overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-    border: 12px solid #4a3728;
+    background: radial-gradient(ellipse at 70% 40%, #e1f5fe 0%, #b3e5fc 30%, #81d4fa 60%, #4fc3f7 100%);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25), inset 0 0 120px rgba(255,255,255,0.2), inset 0 -40px 80px rgba(0,0,0,0.1);
+    border: 16px solid #5d4037;
+    perspective: 800px;
   }
-  .item-img {
-    position: absolute;
-    object-fit: contain;
-    filter: drop-shadow(4px 6px 8px rgba(0,0,0,0.4));
-    transition: transform 0.2s;
-    z-index: 3;
+  .ceiling {
+    position: absolute; top: 0; left: 0; right: 0; height: 100px;
+    background: linear-gradient(to bottom, #29b6f6, #4fc3f7 70%, transparent);
+    box-shadow: inset 0 -20px 40px rgba(255,255,255,0.3);
+  }
+  .snowflakes {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none; z-index: 5;
+  }
+  .snowflake {
+    position: absolute; color: white; font-size: 1.4rem; opacity: 0.7;
+    animation: snowfall 12s linear infinite;
+    text-shadow: 0 0 4px rgba(255,255,255,0.8);
+  }
+  @keyframes snowfall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(540px) rotate(360deg); opacity: 0.3; }
+  }
+  .room-wall {
+    position: absolute; top: 80px; left: 0; right: 0; height: 280px;
+    background: linear-gradient(180deg, #90caf9 0%, #64b5f6 40%, #42a5f5 100%);
+    box-shadow: inset 0 10px 30px rgba(255,255,255,0.3), inset 0 -20px 40px rgba(0,0,0,0.08);
+  }
+  .room-floor {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+    background: linear-gradient(to top, #a1887f 0%, #bcaaa4 40%, #d7ccc8 100%);
+    background-image: 
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,0,0,0.04) 39px, rgba(0,0,0,0.04) 40px),
+      linear-gradient(to top, #a1887f, #d7ccc8);
+    box-shadow: inset 0 20px 40px rgba(0,0,0,0.15);
+  }
+  .window-scene {
+    position: absolute; top: 140px; right: 60px;
+    width: 190px; height: 160px;
+    background: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 30%, #90caf9 50%, #81c784 50%, #66bb6a 100%);
+    border: 14px solid #4e342e; border-radius: 6px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.6), inset 0 0 30px rgba(255,255,255,0.5), 0 8px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  .window-scene::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 48%, #4e342e 48%, #4e342e 52%, transparent 52%),
+                linear-gradient(0deg, transparent 48%, #4e342e 48%, #4e342e 52%, transparent 52%);
     pointer-events: none;
   }
-  .item-img:hover { transform: scale(1.05); }
-  .desk-img { bottom: 18%; left: 6%; width: 28%; height: auto; }
-  .chair-img { bottom: 12%; left: 22%; width: 16%; height: auto; }
-  .bed-img { bottom: 14%; right: 4%; width: 32%; height: auto; }
-  .lamp-img { bottom: 38%; left: 4%; width: 10%; height: auto; }
-  .poster-img { top: 12%; left: 4%; width: 14%; height: auto; border-radius: 4px; }
-  .toy-desk-img { bottom: 32%; left: 18%; width: 10%; height: auto; }
-  .toy-floor1-img { bottom: 6%; left: 38%; width: 9%; height: auto; }
-  .toy-floor2-img { bottom: 5%; right: 28%; width: 9%; height: auto; }
-    .store-btn {
+  .window-snow {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 30px;
+    background: white; border-radius: 50% 50% 0 0 / 20px;
+  }
+  .item { 
+    position: absolute; 
+    filter: drop-shadow(6px 8px 8px rgba(0,0,0,0.35)); 
+    transition: transform 0.3s, filter 0.3s; 
+    z-index: 3;
+  }
+  .item:hover { transform: scale(1.12) translateY(-4px); filter: drop-shadow(8px 12px 12px rgba(0,0,0,0.4)); }
+  .desk-spot { bottom: 140px; left: 40px; font-size: 4.5rem; }
+  .chair-spot { bottom: 100px; left: 155px; font-size: 3.2rem; }
+  .bed-spot { bottom: 120px; right: 40px; font-size: 4.2rem; }
+  .lamp-spot { bottom: 200px; left: 15px; font-size: 2.8rem; filter: drop-shadow(0 0 12px rgba(255,255,200,0.8)); }
+  .poster-spot {
+    top: 120px; left: 25px; 
+    background: #fff; padding: 8px; border-radius: 8px;
+    border: 6px solid #37474f; box-shadow: 6px 8px 0 rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.15);
+    min-width: 90px; text-align: center; font-size: 2.4rem;
+  }
+  .mcs-poster {
+    width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;
+    background: #e53935; border-radius: 8px; border: 4px solid white;
+    box-shadow: 0 4px 0 #c62828, 0 6px 12px rgba(0,0,0,0.25);
+  }
+  .toy-desk { bottom: 190px; left: 120px; font-size: 2.4rem; }
+  .toy-floor1 { bottom: 25px; left: 240px; font-size: 2.2rem; }
+  .toy-floor2 { bottom: 20px; right: 120px; font-size: 2.2rem; }
+  .store-btn {
     background: var(--fun); color: #333; border: none;
     padding: 0.7rem 1.4rem; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 1.05rem;
   }
@@ -229,16 +287,28 @@
   <div id="studySpace">
     <div class="card">
       <h2>My Study Space</h2>
-      <p>Looking in from the doorway — a realistic CGI-style bedroom. Buy items in the store to furnish it!</p>
+      <p>Looking in from the doorway — a more realistic Frozen-style icy bedroom with CGI lighting and depth!</p>
       <div class="doorway-view" id="room">
-        <img class="item-img desk-img" id="deskItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/desk.jpg" style="display:none;" alt="Desk">
-        <img class="item-img chair-img" id="chairItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/chair.jpg" style="display:none;" alt="Chair">
-        <img class="item-img bed-img" id="bedItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/bed.jpg" style="display:none;" alt="Bed">
-        <img class="item-img lamp-img" id="lampItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/lamp.jpg" style="display:none;" alt="Lamp">
-        <img class="item-img poster-img" id="posterItem" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster.jpg" style="display:none;" alt="Poster">
-        <img class="item-img toy-desk-img" id="toyDesk" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/lego.jpg" style="display:none;" alt="Toy">
-        <img class="item-img toy-floor1-img" id="toyFloor1" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/soccer.jpg" style="display:none;" alt="Soccer ball">
-        <img class="item-img toy-floor2-img" id="toyFloor2" src="https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/soccer.jpg" style="display:none;" alt="Ball">
+        <div class="ceiling"></div>
+        <div class="snowflakes">
+          <span class="snowflake" style="left:10%; animation-delay:0s;">❄️</span>
+          <span class="snowflake" style="left:25%; animation-delay:2s; font-size:1.1rem;">❄️</span>
+          <span class="snowflake" style="left:40%; animation-delay:4s;">❄️</span>
+          <span class="snowflake" style="left:55%; animation-delay:1s; font-size:1.6rem;">❄️</span>
+          <span class="snowflake" style="left:70%; animation-delay:3s;">❄️</span>
+          <span class="snowflake" style="left:85%; animation-delay:5s; font-size:1.2rem;">❄️</span>
+        </div>
+        <div class="room-wall"></div>
+        <div class="room-floor"></div>
+        <div class="window-scene"><div class="window-snow"></div></div>
+        <div class="item desk-spot" id="deskItem" style="display:none;">🪑</div>
+        <div class="item chair-spot" id="chairItem" style="display:none;">🪑</div>
+        <div class="item bed-spot" id="bedItem" style="display:none;">🛏️</div>
+        <div class="item lamp-spot" id="lampItem" style="display:none;">💡</div>
+        <div class="item poster-spot" id="posterItem" style="display:none;">🖼️</div>
+        <div class="item toy-desk" id="toyDesk" style="display:none;">🧱</div>
+        <div class="item toy-floor1" id="toyFloor1" style="display:none;">⚽</div>
+        <div class="item toy-floor2" id="toyFloor2" style="display:none;">🏈</div>
       </div>
       <div style="text-align:center; margin-top:1rem;">
         <button class="store-btn" id="openStore">🛍️ Open Store</button>
@@ -441,63 +511,89 @@ function updateProgressDisplay() {
 }
 
 function renderRoom() {
-  const setItem = (id, value, isMCS = false) => {
+  const show = (id, owned) => {
     const el = document.getElementById(id);
-    if (!el) return;
-    el.style.display = value ? "block" : "none";
-    if (value) {
-      if (value === "MCS") {
-        el.innerHTML = '<div class="mcs-poster">' + mcsSvg + '</div>';
-      } else {
-        el.textContent = value;
-      }
-    }
+    if (el) el.style.display = owned ? "block" : "none";
   };
-  setItem("deskItem", inventory.desk);
-  setItem("chairItem", inventory.chair);
-  setItem("bedItem", inventory.bed);
-  setItem("lampItem", inventory.lamp ? "💡" : null);
-  setItem("posterItem", inventory.poster);
-  setItem("toyDesk", inventory.toyDesk);
-  setItem("toyFloor1", inventory.toyFloor1);
-  setItem("toyFloor2", inventory.toyFloor2);
+  show("deskItem", !!inventory.desk);
+  show("chairItem", !!inventory.chair);
+  show("bedItem", !!inventory.bed);
+  show("lampItem", !!inventory.lamp);
+  show("posterItem", !!inventory.poster);
+  show("toyDesk", !!inventory.toyDesk);
+  show("toyFloor1", !!inventory.toyFloor1);
+  show("toyFloor2", !!inventory.toyFloor2);
 }
 
+function getOwnedItem(type) {
+  if (type === "lamp") return inventory.lamp ? storeCatalog.find(i => i.type === "lamp") : null;
+  const style = inventory[type];
+  if (!style) return null;
+  return storeCatalog.find(i => i.type === type && i.style === style) || null;
+}
 function openStore() {
   const modal = document.getElementById("storeModal");
   const list = document.getElementById("storeItems");
   const available = progress.points - progress.spent;
-  document.getElementById("storePoints").textContent = `You have ${available} points to spend.`;
+  document.getElementById("storePoints").textContent = `You have ${available} points to spend. Sell an item for half price to free its space.`;
   list.innerHTML = "";
   storeCatalog.forEach(item => {
     const div = document.createElement("div");
     div.className = "store-item";
-    let owned = false;
-    if (item.type === "lamp") owned = inventory.lamp;
-    else owned = inventory[item.type] === item.style;
+    const ownedItem = getOwnedItem(item.type);
+    const isOwned = ownedItem && (item.type === "lamp" ? inventory.lamp : ownedItem.style === item.style);
+    const spaceTaken = ownedItem && !isOwned;
     const preview = item.style === "MCS" ? `<span class="mcs-poster" style="transform:scale(0.85);">${mcsSvg}</span>` : `<span class="store-preview">${item.emoji}</span>`;
+    let btnHtml = "";
+    if (isOwned) {
+      const sellPrice = Math.floor(item.price / 2);
+      btnHtml = `<button data-action="sell" data-id="${item.id}">Sell (${sellPrice} pts)</button>`;
+    } else if (spaceTaken) {
+      btnHtml = `<button disabled>Space full</button>`;
+    } else if (available < item.price) {
+      btnHtml = `<button disabled>Need ${item.price - available} more</button>`;
+    } else {
+      btnHtml = `<button data-action="buy" data-id="${item.id}">Buy (${item.price} pts)</button>`;
+    }
     div.innerHTML = `
       <div style="display:flex;align-items:center;">${preview}<div>${item.name} <small>(${item.price} pts)</small></div></div>
-      <button ${owned || available < item.price ? "disabled" : ""} data-id="${item.id}">
-        ${owned ? "Owned" : "Buy"}
-      </button>
+      ${btnHtml}
     `;
     list.appendChild(div);
   });
-  list.querySelectorAll("button").forEach(btn => {
-    btn.addEventListener("click", () => buyItem(btn.dataset.id));
+  list.querySelectorAll("button[data-action]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.action === "buy") buyItem(btn.dataset.id);
+      else if (btn.dataset.action === "sell") sellItem(btn.dataset.id);
+    });
   });
   modal.classList.add("open");
 }
 function buyItem(id) {
   const item = storeCatalog.find(i => i.id === id);
   if (!item) return;
+  const owned = getOwnedItem(item.type);
+  if (owned) return; // space taken
   const available = progress.points - progress.spent;
   if (available < item.price) return;
   progress.spent += item.price;
   if (item.type === "lamp") inventory.lamp = true;
   else inventory[item.type] = item.style;
   saveProgress();
+  renderRoom();
+  openStore();
+}
+function sellItem(id) {
+  const item = storeCatalog.find(i => i.id === id);
+  if (!item) return;
+  const owned = getOwnedItem(item.type);
+  if (!owned || (item.type !== "lamp" && owned.style !== item.style)) return;
+  const refund = Math.floor(item.price / 2);
+  progress.spent = Math.max(0, progress.spent - refund);
+  if (item.type === "lamp") inventory.lamp = false;
+  else inventory[item.type] = null;
+  saveProgress();
+  renderRoom();
   openStore();
 }
 

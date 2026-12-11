@@ -16,6 +16,10 @@
     --fun: #ffe66d;
     --correct: #2ecc71;
     --wrong: #e74c3c;
+    --frozen-blue: #a8d5e5;
+    --frozen-ice: #e8f4f8;
+    --frozen-wall: #d4e6f1;
+    --frozen-floor: #c5b8a5;
   }
   * { box-sizing: border-box; }
   body {
@@ -26,7 +30,7 @@
     line-height: 1.5;
   }
   header {
-    background: linear-gradient(135deg, var(--primary), #159895);
+    background: linear-gradient(135deg, #1a5276, #5dade2);
     color: white;
     padding: 1rem 1.5rem;
     display: flex;
@@ -38,7 +42,7 @@
   header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
   nav { display: flex; gap: 0.5rem; }
   nav button {
-    background: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.25);
     color: white;
     border: none;
     padding: 0.5rem 1rem;
@@ -46,7 +50,7 @@
     cursor: pointer;
     font-weight: 600;
   }
-  nav button.active { background: white; color: var(--primary); }
+  nav button.active { background: white; color: #1a5276; }
   .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
   .card {
     background: var(--card);
@@ -82,7 +86,7 @@
   }
   .progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--secondary), #44a08d);
+    background: linear-gradient(90deg, #5dade2, #48c9b0);
     width: 0%;
     transition: width 0.4s ease;
     border-radius: 20px;
@@ -90,32 +94,18 @@
   .progress-label { font-size: 0.9rem; text-align: center; margin-top: 0.3rem; color: #555; }
   .timer { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-align: center; margin: 1rem 0; }
   .status-bar {
-    display: flex;
-    gap: 6px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 1rem 0;
+    display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 1rem 0;
   }
   .status-dot {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #ddd;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: bold;
-    color: white;
+    width: 28px; height: 28px; border-radius: 50%; background: #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: bold; color: white;
   }
   .status-dot.correct { background: var(--correct); }
   .status-dot.wrong { background: var(--wrong); }
   .question {
-    margin: 1rem 0;
-    padding: 1rem;
-    background: #f8fbff;
-    border-radius: 12px;
-    border-left: 5px solid var(--secondary);
+    margin: 1rem 0; padding: 1rem; background: #f8fbff;
+    border-radius: 12px; border-left: 5px solid var(--secondary);
   }
   .question-num { font-weight: bold; color: var(--primary); }
   .answer-input { margin-top: 0.5rem; width: 200px; }
@@ -127,64 +117,77 @@
   footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #666; }
 
   #studySpace { display: none; }
-  .room-container {
-    perspective: 800px;
+  .doorway-view {
     width: 100%;
-    max-width: 720px;
-    height: 420px;
+    max-width: 760px;
+    height: 440px;
     margin: 1rem auto;
-  }
-  .room {
     position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transform: rotateX(12deg) rotateY(-8deg);
+    background: linear-gradient(to bottom, #b8d4e8 0%, #d6eaf8 40%, #c9b89a 40%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.15), 0 8px 24px rgba(0,0,0,0.1);
+    border: 8px solid #8d6e63;
   }
-  .wall { position: absolute; background: #f7e8c9; border: 4px solid #e0c9a0; }
-  .back-wall {
-    width: 100%; height: 70%; top: 0; left: 0;
-    transform: translateZ(-180px);
-    background: linear-gradient(#ffeaa7, #fdcb6e);
+  .doorway-view::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 8%, transparent 92%, rgba(0,0,0,0.08) 100%);
+    pointer-events: none;
   }
-  .left-wall {
-    width: 180px; height: 70%; top: 0; left: 0;
-    transform: rotateY(90deg) translateZ(0);
-    background: #f5d9a8;
+  .room-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    background: linear-gradient(to top, #bcaaa4, #d7ccc8);
+    background-image: repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(0,0,0,0.04) 48px, rgba(0,0,0,0.04) 50px);
   }
-  .floor {
-    position: absolute; width: 100%; height: 180px; bottom: 0;
-    background: #c9a66b;
-    transform: rotateX(90deg) translateZ(0);
-    background-image: repeating-linear-gradient(90deg, #c9a66b, #c9a66b 40px, #b8955c 40px, #b8955c 42px);
+  .room-wall {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 260px;
+    background: linear-gradient(#e3f2fd, #bbdefb);
   }
-  .window-frame {
-    position: absolute; top: 50px; right: 60px;
-    width: 140px; height: 110px;
-    background: #5d6d7e; border-radius: 8px;
-    transform: translateZ(2px); overflow: hidden;
+  .window-scene {
+    position: absolute;
+    top: 40px; right: 70px;
+    width: 150px; height: 120px;
+    background: linear-gradient(#81d4fa, #4fc3f7 50%, #66bb6a 50%);
+    border: 10px solid #5d4037;
+    border-radius: 6px;
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.4);
   }
-  .window-view {
-    width: 100%; height: 100%;
-    background: linear-gradient(#87ceeb, #98d8e8 40%, #7ec850 40%, #6ab04c);
-    position: relative;
+  .window-scene::before {
+    content: "❄️";
+    position: absolute; top: 8px; left: 12px; font-size: 1.6rem;
   }
-  .window-view::before { content: "☀️"; position: absolute; top: 10px; right: 15px; font-size: 1.8rem; }
-  .window-view::after { content: "🌳"; position: absolute; bottom: 8px; left: 10px; font-size: 1.6rem; }
+  .window-scene::after {
+    content: "🌲";
+    position: absolute; bottom: 6px; right: 10px; font-size: 1.8rem;
+  }
   .item {
-    position: absolute; font-size: 2.8rem;
-    transform: translateZ(20px);
-    filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.2));
+    position: absolute;
+    font-size: 2.6rem;
+    filter: drop-shadow(2px 4px 3px rgba(0,0,0,0.25));
+    transition: opacity 0.3s;
   }
-  .desk { bottom: 110px; left: 90px; }
-  .chair { bottom: 90px; left: 150px; }
-  .bed { bottom: 100px; right: 50px; }
-  .lamp { bottom: 170px; left: 50px; }
-  .poster {
-    top: 60px; left: 50px; font-size: 2.2rem;
-    background: white; padding: 10px; border-radius: 10px;
-    border: 3px solid #333; box-shadow: 3px 3px 0 #333;
+  .desk-spot { bottom: 100px; left: 70px; font-size: 3.2rem; }
+  .chair-spot { bottom: 75px; left: 140px; font-size: 2.4rem; }
+  .bed-spot { bottom: 90px; right: 50px; font-size: 3rem; }
+  .lamp-spot { bottom: 155px; left: 40px; font-size: 2rem; }
+  .poster-spot {
+    top: 55px; left: 50px;
+    font-size: 2rem;
+    background: rgba(255,255,255,0.9);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 3px solid #5d4037;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
   }
+  .toy-desk { bottom: 145px; left: 110px; font-size: 1.8rem; }
+  .toy-floor1 { bottom: 40px; left: 220px; font-size: 1.7rem; }
+  .toy-floor2 { bottom: 35px; right: 140px; font-size: 1.7rem; }
   .store-btn {
     background: var(--fun); color: #333; border: none;
     padding: 0.7rem 1.4rem; border-radius: 20px;
@@ -198,7 +201,7 @@
   .modal.open { display: flex; }
   .modal-content {
     background: white; border-radius: 20px; padding: 1.5rem;
-    max-width: 520px; width: 90%; max-height: 80vh; overflow-y: auto;
+    max-width: 540px; width: 90%; max-height: 80vh; overflow-y: auto;
   }
   .store-item {
     display: flex; justify-content: space-between; align-items: center;
@@ -276,19 +279,19 @@
   <div id="studySpace">
     <div class="card">
       <h2>My Study Space</h2>
-      <p>Decorate your room! Answer questions to earn points for the store.</p>
-      <div class="room-container">
-        <div class="room" id="room">
-          <div class="wall back-wall"></div>
-          <div class="wall left-wall"></div>
-          <div class="floor"></div>
-          <div class="window-frame"><div class="window-view"></div></div>
-          <div class="item desk" id="deskItem" style="display:none;">🪑</div>
-          <div class="item chair" id="chairItem" style="display:none;">🪑</div>
-          <div class="item bed" id="bedItem" style="display:none;">🛏️</div>
-          <div class="item lamp" id="lampItem" style="display:none;">💡</div>
-          <div class="item poster" id="posterItem" style="display:none;">🖼️</div>
-        </div>
+      <p>Looking in from the doorway — decorate your Frozen-style room!</p>
+      <div class="doorway-view" id="room">
+        <div class="room-wall"></div>
+        <div class="room-floor"></div>
+        <div class="window-scene"></div>
+        <div class="item desk-spot" id="deskItem" style="display:none;">🪑</div>
+        <div class="item chair-spot" id="chairItem" style="display:none;">🪑</div>
+        <div class="item bed-spot" id="bedItem" style="display:none;">🛏️</div>
+        <div class="item lamp-spot" id="lampItem" style="display:none;">💡</div>
+        <div class="item poster-spot" id="posterItem" style="display:none;">🖼️</div>
+        <div class="item toy-desk" id="toyDesk" style="display:none;">🧱</div>
+        <div class="item toy-floor1" id="toyFloor1" style="display:none;">⚽</div>
+        <div class="item toy-floor2" id="toyFloor2" style="display:none;">🏈</div>
       </div>
       <div style="text-align:center; margin-top:1rem;">
         <button class="store-btn" id="openStore">🛍️ Open Store</button>
@@ -309,7 +312,6 @@
   </div>
 </div>
 
-<!-- Username Modal -->
 <div class="modal open" id="usernameModal">
   <div class="modal-content">
     <h2>Welcome!</h2>
@@ -345,7 +347,10 @@ function getCookie(name) {
 
 let currentUser = "guest";
 let progress = { points: 0, level: 1, spent: 0 };
-let inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null };
+let inventory = {
+  desk: null, chair: null, bed: null, lamp: false, poster: null,
+  toyDesk: null, toyFloor1: null, toyFloor2: null
+};
 
 const storeCatalog = [
   { id: "desk1", type: "desk", name: "Simple Desk", emoji: "🪑", price: 30, style: "🪑" },
@@ -360,12 +365,16 @@ const storeCatalog = [
   { id: "poster1", type: "poster", name: "Soccer Poster", emoji: "⚽", price: 25, style: "⚽" },
   { id: "poster2", type: "poster", name: "Star Wars Poster", emoji: "⭐", price: 30, style: "⭐" },
   { id: "poster3", type: "poster", name: "Lego Poster", emoji: "🧱", price: 25, style: "🧱" },
-  { id: "poster4", type: "poster", name: "Pretty Scenery", emoji: "🏞️", price: 20, style: "🏞️" }
+  { id: "poster4", type: "poster", name: "Pretty Scenery", emoji: "🏞️", price: 20, style: "🏞️" },
+  { id: "toy1", type: "toyDesk", name: "Lego Set", emoji: "🧱", price: 35, style: "🧱" },
+  { id: "toy2", type: "toyDesk", name: "Block Tower", emoji: "🗼", price: 30, style: "🗼" },
+  { id: "toy3", type: "toyFloor1", name: "Soccer Ball", emoji: "⚽", price: 20, style: "⚽" },
+  { id: "toy4", type: "toyFloor1", name: "Football", emoji: "🏈", price: 20, style: "🏈" },
+  { id: "toy5", type: "toyFloor2", name: "Extra Soccer Ball", emoji: "⚽", price: 15, style: "⚽" },
+  { id: "toy6", type: "toyFloor2", name: "Extra Football", emoji: "🏈", price: 15, style: "🏈" }
 ];
 
-function getStorageKey() {
-  return "mathOlympics_" + currentUser;
-}
+function getStorageKey() { return "mathOlympics_" + currentUser; }
 
 function loadProgress() {
   const saved = localStorage.getItem(getStorageKey()) || getCookie("mathOlympicsProgress");
@@ -404,21 +413,20 @@ function updateProgressDisplay() {
 }
 
 function renderRoom() {
-  const desk = document.getElementById("deskItem");
-  const chair = document.getElementById("chairItem");
-  const bed = document.getElementById("bedItem");
-  const lamp = document.getElementById("lampItem");
-  const poster = document.getElementById("posterItem");
-  if (!desk) return;
-  desk.style.display = inventory.desk ? "block" : "none";
-  if (inventory.desk) desk.textContent = inventory.desk;
-  chair.style.display = inventory.chair ? "block" : "none";
-  if (inventory.chair) chair.textContent = inventory.chair;
-  bed.style.display = inventory.bed ? "block" : "none";
-  if (inventory.bed) bed.textContent = inventory.bed;
-  lamp.style.display = inventory.lamp ? "block" : "none";
-  poster.style.display = inventory.poster ? "block" : "none";
-  if (inventory.poster) poster.textContent = inventory.poster;
+  const setItem = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = value ? "block" : "none";
+    if (value) el.textContent = value;
+  };
+  setItem("deskItem", inventory.desk);
+  setItem("chairItem", inventory.chair);
+  setItem("bedItem", inventory.bed);
+  setItem("lampItem", inventory.lamp ? "💡" : null);
+  setItem("posterItem", inventory.poster);
+  setItem("toyDesk", inventory.toyDesk);
+  setItem("toyFloor1", inventory.toyFloor1);
+  setItem("toyFloor2", inventory.toyFloor2);
 }
 
 function openStore() {
@@ -430,8 +438,9 @@ function openStore() {
   storeCatalog.forEach(item => {
     const div = document.createElement("div");
     div.className = "store-item";
-    const owned = (item.type === "lamp" && inventory.lamp) ||
-                  (item.type !== "lamp" && inventory[item.type] === item.style);
+    let owned = false;
+    if (item.type === "lamp") owned = inventory.lamp;
+    else owned = inventory[item.type] === item.style;
     div.innerHTML = `
       <div>${item.emoji} ${item.name} <small>(${item.price} pts)</small></div>
       <button ${owned || available < item.price ? "disabled" : ""} data-id="${item.id}">
@@ -536,7 +545,7 @@ let timeLeft = 480;
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
-  const category = document.getElementById("categorySelect").value;
+  const category = document.getElementById("categorySelect").value);
   currentQuestions = category === "computation"
     ? generateComputation(grade, progress.level)
     : generateReasoning(grade, progress.level);
@@ -672,7 +681,7 @@ function submitExam() {
 function resetProgress() {
   if (confirm("Reset all progress and decorations for this user? This cannot be undone.")) {
     progress = { points: 0, level: 1, spent: 0 };
-    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null };
+    inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null, toyDesk: null, toyFloor1: null, toyFloor2: null };
     saveProgress();
   }
 }
@@ -704,7 +713,6 @@ function importProgress(file) {
   reader.readAsText(file);
 }
 
-// Username handling
 document.getElementById("saveUsername").addEventListener("click", () => {
   const name = document.getElementById("usernameInput").value.trim().replace(/[^a-zA-Z0-9]/g, "");
   if (name.length < 2) {
@@ -758,7 +766,6 @@ document.getElementById("importFile").addEventListener("change", (e) => {
   if (e.target.files[0]) importProgress(e.target.files[0]);
 });
 
-// On load: check for saved username
 const savedUser = localStorage.getItem("mathOlympicsUser");
 if (savedUser && savedUser !== "guest") {
   currentUser = savedUser;
@@ -769,7 +776,6 @@ if (savedUser && savedUser !== "guest") {
   document.getElementById("usernameModal").classList.remove("open");
   loadProgress();
 }
-// else modal stays open for first-time choice
 </script>
 </body>
 </html>

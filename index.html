@@ -164,7 +164,7 @@
 </head>
 <body>
 <header>
-  <h1>Math Olympics Practice <span style="font-size:0.7rem;opacity:0.7;">v2.3 Store</span></h1>
+  <h1>Math Olympics Practice <span style="font-size:0.7rem;opacity:0.7;">v2.4 Posters</span></h1>
   <div class="user-badge" id="userBadge">Guest</div>
   <nav>
     <button id="tabExam" class="active">Practice Exam</button>
@@ -336,26 +336,13 @@ const mcsSvg = `<svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://
 
 
 const storeCatalog = [
-  { id: "desk1", type: "desk", name: "Simple Desk", emoji: "🪑", price: 30, style: "🪑", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg" },
-  { id: "desk2", type: "desk", name: "Cool Gaming Desk", emoji: "🖥️", price: 60, style: "🖥️", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg" },
-  { id: "desk3", type: "desk", name: "Wooden Study Desk", emoji: "🪵", price: 45, style: "🪵", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg" },
-  { id: "chair1", type: "chair", name: "Comfy Chair", emoji: "🪑", price: 25, style: "🪑", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg" },
-  { id: "chair2", type: "chair", name: "Swivel Chair", emoji: "💺", price: 40, style: "💺", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg" },
-  { id: "chair3", type: "chair", name: "Bean Bag", emoji: "🛋️", price: 35, style: "🛋️", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg" },
-  { id: "bed1", type: "bed", name: "Cozy Bed", emoji: "🛏️", price: 50, style: "🛏️", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg" },
-  { id: "bed2", type: "bed", name: "Bunk Bed", emoji: "🛏️", price: 70, style: "🛏️", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg" },
-  { id: "lamp1", type: "lamp", name: "Desk Lamp", emoji: "💡", price: 20, style: "💡", img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg" },
-  { id: "poster1", type: "poster", name: "Soccer Poster", emoji: "⚽", price: 25, style: "⚽" },
-  { id: "poster2", type: "poster", name: "Star Wars Poster", emoji: "⭐", price: 30, style: "⭐" },
-  { id: "poster3", type: "poster", name: "Lego Poster", emoji: "🧱", price: 25, style: "🧱" },
-  { id: "poster4", type: "poster", name: "Pretty Scenery", emoji: "🏞️", price: 20, style: "🏞️" },
-  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", emoji: "MCS", price: 35, style: "MCS" },
-  { id: "toy1", type: "toyDesk", name: "Lego Set", emoji: "🧱", price: 35, style: "🧱" },
-  { id: "toy2", type: "toyDesk", name: "Block Tower", emoji: "🗼", price: 30, style: "🗼" },
-  { id: "toy3", type: "toyFloor1", name: "Soccer Ball", emoji: "⚽", price: 20, style: "⚽" },
-  { id: "toy4", type: "toyFloor1", name: "Football", emoji: "🏈", price: 20, style: "🏈" },
-  { id: "toy5", type: "toyFloor2", name: "Extra Soccer Ball", emoji: "⚽", price: 15, style: "⚽" },
-  { id: "toy6", type: "toyFloor2", name: "Extra Football", emoji: "🏈", price: 15, style: "🏈" }
+  { id: "desk1", type: "desk", name: "Study Desk", price: 40, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg" },
+  { id: "chair1", type: "chair", name: "Desk Chair", price: 30, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg" },
+  { id: "bed1", type: "bed", name: "Cozy Bed", price: 50, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg" },
+  { id: "lamp1", type: "lamp", name: "Desk Lamp", price: 25, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg" },
+  { id: "posterMCS", type: "poster", name: "MCS Logo Poster", price: 35, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster-mcs.jpg", roomImg: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs.jpg" },
+  { id: "posterBatman", type: "poster", name: "Batman Poster", price: 30, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster-batman.jpg" },
+  { id: "posterMessi", type: "poster", name: "Messi Poster", price: 30, img: "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/poster-messi.jpg" }
 ];
 
 const stages = [
@@ -441,21 +428,40 @@ function renderRoom() {
   const hasChair = !!inventory.chair;
   const hasBed = !!inventory.bed;
   const hasLamp = !!inventory.lamp;
+  const hasPoster = !!inventory.poster;
   let bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bg.jpg";
-  if (hasDesk && hasChair && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg";
+  if (hasPoster === "MCS" || (hasPoster && String(hasPoster).includes("MCS"))) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-poster-mcs.jpg";
+  else if (hasDesk && hasChair && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair-bed.jpg";
   else if (hasDesk && hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-bed.jpg";
   else if (hasDesk && hasChair) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-chair.jpg";
   else if (hasDesk && hasLamp) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk-lamp.jpg";
   else if (hasDesk) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-desk.jpg";
   else if (hasBed) bg = "https://raw.githubusercontent.com/prleineweber/math-olympics-practice/main/assets/room-bed.jpg";
   room.style.backgroundImage = `url("${bg}")`;
+  room.style.backgroundSize = "cover";
+  room.style.backgroundPosition = "center";
+  // Status indicator
+  let status = document.getElementById("roomStatus");
+  if (!status) {
+    status = document.createElement("div");
+    status.id = "roomStatus";
+    status.style.cssText = "text-align:center;font-size:0.85rem;color:#666;margin-top:0.5rem;";
+    room.parentNode.insertBefore(status, room.nextSibling);
+  }
+  const owned = [];
+  if (hasDesk) owned.push("desk");
+  if (hasChair) owned.push("chair");
+  if (hasBed) owned.push("bed");
+  if (hasLamp) owned.push("lamp");
+  if (hasPoster) owned.push("poster");
+  status.textContent = owned.length ? "Room has: " + owned.join(", ") : "Room is empty — buy items in the store!";
 }
 
 function getOwnedItem(type) {
   if (type === "lamp") return inventory.lamp ? storeCatalog.find(i => i.type === "lamp") : null;
-  const style = inventory[type];
-  if (!style) return null;
-  return storeCatalog.find(i => i.type === type && i.style === style) || null;
+  const ownedId = inventory[type];
+  if (!ownedId) return null;
+  return storeCatalog.find(i => i.id === ownedId) || null;
 }
 function openStore() {
   const modal = document.getElementById("storeModal");
@@ -467,11 +473,9 @@ function openStore() {
     const div = document.createElement("div");
     div.className = "store-item";
     const ownedItem = getOwnedItem(item.type);
-    const isOwned = ownedItem && (item.type === "lamp" ? inventory.lamp : ownedItem.style === item.style);
+    const isOwned = ownedItem && ownedItem.id === item.id;
     const spaceTaken = ownedItem && !isOwned;
-    const preview = item.img
-      ? `<img class="store-preview-img" src="${item.img}" alt="${item.name}">`
-      : (item.style === "MCS" ? `<span class="mcs-poster" style="transform:scale(0.85);">${mcsSvg}</span>` : `<span class="store-preview">${item.emoji}</span>`);
+    const preview = item.img ? `<img class="store-preview-img" src="${item.img}" alt="${item.name}">` : "";
     let btnHtml = "";
     if (isOwned) {
       const sellPrice = Math.floor(item.price / 2);
@@ -501,12 +505,12 @@ function buyItem(id) {
   const item = storeCatalog.find(i => i.id === id);
   if (!item) return;
   const owned = getOwnedItem(item.type);
-  if (owned) return; // space taken
+  if (owned) return;
   const available = progress.points - progress.spent;
   if (available < item.price) return;
   progress.spent += item.price;
   if (item.type === "lamp") inventory.lamp = true;
-  else inventory[item.type] = item.style;
+  else inventory[item.type] = item.id;
   saveProgress();
   renderRoom();
   openStore();
@@ -515,7 +519,7 @@ function sellItem(id) {
   const item = storeCatalog.find(i => i.id === id);
   if (!item) return;
   const owned = getOwnedItem(item.type);
-  if (!owned || (item.type !== "lamp" && owned.style !== item.style)) return;
+  if (!owned || owned.id !== item.id) return;
   const refund = Math.floor(item.price / 2);
   progress.spent = Math.max(0, progress.spent - refund);
   if (item.type === "lamp") inventory.lamp = false;

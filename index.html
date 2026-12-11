@@ -126,7 +126,6 @@
   .incorrect { color: #c62828; }
   footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: #666; }
 
-  /* 3D-style cartoon room (Phineas & Ferb vibe) */
   #studySpace { display: none; }
   .room-container {
     perspective: 800px;
@@ -142,70 +141,38 @@
     transform-style: preserve-3d;
     transform: rotateX(12deg) rotateY(-8deg);
   }
-  .wall {
-    position: absolute;
-    background: #f7e8c9;
-    border: 4px solid #e0c9a0;
-  }
+  .wall { position: absolute; background: #f7e8c9; border: 4px solid #e0c9a0; }
   .back-wall {
-    width: 100%;
-    height: 70%;
-    top: 0;
-    left: 0;
+    width: 100%; height: 70%; top: 0; left: 0;
     transform: translateZ(-180px);
     background: linear-gradient(#ffeaa7, #fdcb6e);
   }
   .left-wall {
-    width: 180px;
-    height: 70%;
-    top: 0;
-    left: 0;
+    width: 180px; height: 70%; top: 0; left: 0;
     transform: rotateY(90deg) translateZ(0);
     background: #f5d9a8;
   }
   .floor {
-    position: absolute;
-    width: 100%;
-    height: 180px;
-    bottom: 0;
+    position: absolute; width: 100%; height: 180px; bottom: 0;
     background: #c9a66b;
     transform: rotateX(90deg) translateZ(0);
     background-image: repeating-linear-gradient(90deg, #c9a66b, #c9a66b 40px, #b8955c 40px, #b8955c 42px);
   }
   .window-frame {
-    position: absolute;
-    top: 50px;
-    right: 60px;
-    width: 140px;
-    height: 110px;
-    background: #5d6d7e;
-    border-radius: 8px;
-    transform: translateZ(2px);
-    overflow: hidden;
+    position: absolute; top: 50px; right: 60px;
+    width: 140px; height: 110px;
+    background: #5d6d7e; border-radius: 8px;
+    transform: translateZ(2px); overflow: hidden;
   }
   .window-view {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     background: linear-gradient(#87ceeb, #98d8e8 40%, #7ec850 40%, #6ab04c);
     position: relative;
   }
-  .window-view::before {
-    content: "☀️";
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 1.8rem;
-  }
-  .window-view::after {
-    content: "🌳";
-    position: absolute;
-    bottom: 8px;
-    left: 10px;
-    font-size: 1.6rem;
-  }
+  .window-view::before { content: "☀️"; position: absolute; top: 10px; right: 15px; font-size: 1.8rem; }
+  .window-view::after { content: "🌳"; position: absolute; bottom: 8px; left: 10px; font-size: 1.6rem; }
   .item {
-    position: absolute;
-    font-size: 2.8rem;
+    position: absolute; font-size: 2.8rem;
     transform: translateZ(20px);
     filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.2));
   }
@@ -214,68 +181,43 @@
   .bed { bottom: 100px; right: 50px; }
   .lamp { bottom: 170px; left: 50px; }
   .poster {
-    top: 60px;
-    left: 50px;
-    font-size: 2.2rem;
-    background: white;
-    padding: 10px;
-    border-radius: 10px;
-    border: 3px solid #333;
-    box-shadow: 3px 3px 0 #333;
+    top: 60px; left: 50px; font-size: 2.2rem;
+    background: white; padding: 10px; border-radius: 10px;
+    border: 3px solid #333; box-shadow: 3px 3px 0 #333;
   }
   .store-btn {
-    background: var(--fun);
-    color: #333;
-    border: none;
-    padding: 0.7rem 1.4rem;
-    border-radius: 20px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 1.05rem;
+    background: var(--fun); color: #333; border: none;
+    padding: 0.7rem 1.4rem; border-radius: 20px;
+    font-weight: 700; cursor: pointer; font-size: 1.05rem;
   }
   .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 100;
+    align-items: center; justify-content: center;
   }
   .modal.open { display: flex; }
   .modal-content {
-    background: white;
-    border-radius: 20px;
-    padding: 1.5rem;
-    max-width: 520px;
-    width: 90%;
-    max-height: 80vh;
-    overflow-y: auto;
+    background: white; border-radius: 20px; padding: 1.5rem;
+    max-width: 520px; width: 90%; max-height: 80vh; overflow-y: auto;
   }
   .store-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.8rem;
-    border-bottom: 1px solid #eee;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.8rem; border-bottom: 1px solid #eee;
   }
   .store-item button {
-    background: var(--secondary);
-    color: white;
-    border: none;
-    padding: 0.4rem 0.8rem;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 600;
+    background: var(--secondary); color: white; border: none;
+    padding: 0.4rem 0.8rem; border-radius: 12px; cursor: pointer; font-weight: 600;
   }
   .store-item button:disabled { background: #ccc; cursor: not-allowed; }
   .review-item { margin: 0.8rem 0; padding: 0.8rem; background: #fff8f0; border-radius: 10px; }
   .hidden { display: none !important; }
+  .user-badge { font-size: 0.9rem; opacity: 0.9; }
 </style>
 </head>
 <body>
 <header>
   <h1>Math Olympics Practice</h1>
+  <div class="user-badge" id="userBadge">Guest</div>
   <nav>
     <button id="tabExam" class="active">Practice Exam</button>
     <button id="tabStudy">My Study Space</button>
@@ -305,6 +247,11 @@
       <div class="progress-label" id="progressLabel">Level 1 · Ready to start!</div>
       <button class="primary" id="beginBtn">Begin Practice Exam</button>
       <button class="primary" id="resetBtn" style="background:#888; margin-left:0.5rem;">Reset Progress</button>
+      <div style="margin-top:1rem;">
+        <button class="primary" id="exportBtn" style="background:#555;">Export Progress</button>
+        <button class="primary" id="importBtn" style="background:#555; margin-left:0.5rem;">Import Progress</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+      </div>
     </div>
 
     <div id="examCard" class="card hidden">
@@ -362,6 +309,18 @@
   </div>
 </div>
 
+<!-- Username Modal -->
+<div class="modal open" id="usernameModal">
+  <div class="modal-content">
+    <h2>Welcome!</h2>
+    <p>Enter a username to save your progress on this device, or continue as a guest.</p>
+    <input type="text" id="usernameInput" placeholder="Type a username (letters & numbers)" style="width:100%; margin:0.5rem 0;">
+    <button class="primary" id="saveUsername" style="width:100%;">Continue with Username</button>
+    <button class="primary" id="useGuest" style="width:100%; background:#888; margin-top:0.5rem;">Continue as Guest</button>
+    <p style="font-size:0.85rem; color:#666; margin-top:1rem;">To move progress to another device, use Export / Import on the Practice Exam page.</p>
+  </div>
+</div>
+
 <footer>
   Practice simulator for the ACSI Math Olympics / International Math Competition.<br>
   Not affiliated with ACSI. For fun practice only — designed for grades 3–6.
@@ -384,6 +343,7 @@ function getCookie(name) {
   return null;
 }
 
+let currentUser = "guest";
 let progress = { points: 0, level: 1, spent: 0 };
 let inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null };
 
@@ -403,29 +363,40 @@ const storeCatalog = [
   { id: "poster4", type: "poster", name: "Pretty Scenery", emoji: "🏞️", price: 20, style: "🏞️" }
 ];
 
+function getStorageKey() {
+  return "mathOlympics_" + currentUser;
+}
+
 function loadProgress() {
-  const saved = getCookie("mathOlympicsProgress");
+  const saved = localStorage.getItem(getStorageKey()) || getCookie("mathOlympicsProgress");
   if (saved) {
     try {
       const data = JSON.parse(saved);
-      progress = { ...progress, ...data.progress };
-      inventory = { ...inventory, ...data.inventory };
+      if (data.progress) progress = { ...progress, ...data.progress };
+      if (data.inventory) inventory = { ...inventory, ...data.inventory };
     } catch(e) {}
   }
   updateProgressDisplay();
   renderRoom();
+  document.getElementById("userBadge").textContent = currentUser === "guest" ? "Guest" : currentUser;
 }
+
 function saveProgress() {
-  setCookie("mathOlympicsProgress", JSON.stringify({ progress, inventory }));
+  const data = JSON.stringify({ progress, inventory });
+  localStorage.setItem(getStorageKey(), data);
+  setCookie("mathOlympicsProgress", data);
   updateProgressDisplay();
   renderRoom();
 }
+
 function updateProgressDisplay() {
   const pointsInLevel = progress.points % 100;
   const pct = Math.min(100, pointsInLevel);
   const label = `Level ${progress.level} · Keep going!`;
-  document.getElementById("progressBar").style.width = pct + "%";
-  document.getElementById("progressLabel").textContent = label;
+  const bar = document.getElementById("progressBar");
+  if (bar) bar.style.width = pct + "%";
+  const lab = document.getElementById("progressLabel");
+  if (lab) lab.textContent = label;
   const sBar = document.getElementById("studyProgressBar");
   if (sBar) sBar.style.width = pct + "%";
   const sLabel = document.getElementById("studyProgressLabel");
@@ -439,7 +410,6 @@ function renderRoom() {
   const lamp = document.getElementById("lampItem");
   const poster = document.getElementById("posterItem");
   if (!desk) return;
-
   desk.style.display = inventory.desk ? "block" : "none";
   if (inventory.desk) desk.textContent = inventory.desk;
   chair.style.display = inventory.chair ? "block" : "none";
@@ -563,7 +533,6 @@ function generateReasoning(grade, level) {
 let currentQuestions = [];
 let timerInterval = null;
 let timeLeft = 480;
-let answeredStatus = [];
 
 function startExam() {
   const grade = parseInt(document.getElementById("gradeSelect").value);
@@ -572,7 +541,6 @@ function startExam() {
     ? generateComputation(grade, progress.level)
     : generateReasoning(grade, progress.level);
 
-  answeredStatus = new Array(10).fill(null);
   const statusBar = document.getElementById("statusBar");
   statusBar.innerHTML = "";
   for (let i = 0; i < 10; i++) {
@@ -626,17 +594,14 @@ function checkAnswer(input) {
   if (userAns === "") {
     fb.textContent = "";
     dot.className = "status-dot";
-    answeredStatus[idx] = null;
     return;
   }
   if (isCorrect) {
     fb.innerHTML = '<span class="correct">✓ Correct!</span>';
     dot.className = "status-dot correct";
-    answeredStatus[idx] = true;
   } else {
     fb.innerHTML = '<span class="incorrect">✗ Not quite — correct answer is ' + correctAns + '</span>';
     dot.className = "status-dot wrong";
-    answeredStatus[idx] = false;
   }
 }
 
@@ -705,12 +670,58 @@ function submitExam() {
 }
 
 function resetProgress() {
-  if (confirm("Reset all progress and decorations? This cannot be undone.")) {
+  if (confirm("Reset all progress and decorations for this user? This cannot be undone.")) {
     progress = { points: 0, level: 1, spent: 0 };
     inventory = { desk: null, chair: null, bed: null, lamp: false, poster: null };
     saveProgress();
   }
 }
+
+function exportProgress() {
+  const data = JSON.stringify({ progress, inventory, username: currentUser }, null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `math-olympics-${currentUser}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importProgress(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.progress) progress = { ...progress, ...data.progress };
+      if (data.inventory) inventory = { ...inventory, ...data.inventory };
+      saveProgress();
+      alert("Progress imported successfully!");
+    } catch (err) {
+      alert("Could not read that file.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Username handling
+document.getElementById("saveUsername").addEventListener("click", () => {
+  const name = document.getElementById("usernameInput").value.trim().replace(/[^a-zA-Z0-9]/g, "");
+  if (name.length < 2) {
+    alert("Please enter at least 2 letters or numbers.");
+    return;
+  }
+  currentUser = name.toLowerCase();
+  localStorage.setItem("mathOlympicsUser", currentUser);
+  document.getElementById("usernameModal").classList.remove("open");
+  loadProgress();
+});
+document.getElementById("useGuest").addEventListener("click", () => {
+  currentUser = "guest";
+  localStorage.setItem("mathOlympicsUser", "guest");
+  document.getElementById("usernameModal").classList.remove("open");
+  loadProgress();
+});
 
 document.getElementById("tabExam").addEventListener("click", () => {
   document.getElementById("examTab").style.display = "block";
@@ -741,8 +752,24 @@ document.getElementById("retryBtn").addEventListener("click", () => {
   document.getElementById("setupCard").classList.remove("hidden");
 });
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
+document.getElementById("exportBtn").addEventListener("click", exportProgress);
+document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", (e) => {
+  if (e.target.files[0]) importProgress(e.target.files[0]);
+});
 
-loadProgress();
+// On load: check for saved username
+const savedUser = localStorage.getItem("mathOlympicsUser");
+if (savedUser && savedUser !== "guest") {
+  currentUser = savedUser;
+  document.getElementById("usernameModal").classList.remove("open");
+  loadProgress();
+} else if (savedUser === "guest") {
+  currentUser = "guest";
+  document.getElementById("usernameModal").classList.remove("open");
+  loadProgress();
+}
+// else modal stays open for first-time choice
 </script>
 </body>
 </html>

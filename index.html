@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACSI Math Olympics Practice Exam Simulator</title>
+<style>
+  :root {
+    --primary: #003366;
+    --accent: #c8102e;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #222;
+    --border: #d0d7de;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  header .stats {
+    font-size: 0.95rem;
+  }
+  .container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  h2 { margin-top: 0; color: var(--primary); }
+  label { display: block; margin: 0.8rem 0 0.3rem; font-weight: 600; }
+  select, input[type="text"], button {
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  select { min-width: 180px; }
+  button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  button:hover { background: #002244; }
+  button.secondary { background: #555; }
+  button.secondary:hover { background: #333; }
+  .timer {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--accent);
+    text-align: center;
+    margin: 1rem 0;
+  }
+  .question {
+    margin: 1.2rem 0;
+    padding: 1rem;
+    background: #fafbfc;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+  }
+  .question-num { font-weight: bold; color: var(--primary); }
+  .answer-input {
+    margin-top: 0.5rem;
+    width: 180px;
+  }
+  .results {
+    text-align: center;
+  }
+  .score-big {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin: 0.5rem 0;
+  }
+  .correct { color: #2e7d32; }
+  .incorrect { color: #c62828; }
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    color: #666;
+  }
+  .level-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Math Olympics Practice Exam</h1>
+  <div class="stats" id="headerStats">Level 1 · 0 points</div>
+</header>
+
+<div class="container">
+  <div id="setupCard" class="card">
+    <h2>Begin Practice Exam</h2>
+    <p>Select your grade and category. Questions are generated to match the style and difficulty of the ACSI Math Olympics / International Math Competition (Computation and Reasoning categories for grades 3–8).</p>
+    
+    <label for="gradeSelect">Grade Level</label>
+    <select id="gradeSelect">
+      <option value="3">Grade 3</option>
+      <option value="4">Grade 4</option>
+      <option value="5">Grade 5</option>
+      <option value="6" selected>Grade 6</option>
+      <option value="7">Grade 7</option>
+      <option value="8">Grade 8</option>
+    </select>
+
+    <label for="categorySelect">Category</label>
+    <select id="categorySelect">
+      <option value="computation">Computation (accuracy & fluency)</option>
+      <option value="reasoning">Reasoning (problem-solving & logic)</option>
+    </select>
+
+    <p style="margin-top:1.2rem;"><strong>Your Progress:</strong> <span id="progressDisplay">Level 1 · 0 points</span></p>
+    <p style="font-size:0.9rem; color:#555;">Points are saved in your browser. Higher levels increase the difficulty of generated questions.</p>
+
+    <button id="beginBtn">Begin Practice Exam</button>
+    <button id="resetBtn" class="secondary" style="margin-left:0.5rem;">Reset Progress</button>
+  </div>
+
+  <div id="examCard" class="card hidden">
+    <div class="timer" id="timer">12:00</div>
+    <div id="questionsContainer"></div>
+    <button id="submitBtn">Submit Exam</button>
+  </div>
+
+  <div id="resultsCard" class="card hidden">
+    <div class="results">
+      <h2>Exam Results</h2>
+      <div class="score-big" id="scoreDisplay">0 / 20</div>
+      <p id="pointsEarned"></p>
+      <p id="levelUpMsg"></p>
+      <div id="reviewContainer" style="text-align:left; margin-top:1.5rem;"></div>
+      <button id="retryBtn">Take Another Exam</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Practice simulator for the ACSI Math Olympics / International Math Competition.<br>
+  Not affiliated with ACSI. Questions are randomly generated for practice only.
+</footer>
+
+<script>
+// Progress persistence via cookies
+function setCookie(name, value, days = 365) {
+  const d = new Date();
+  d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+  document.cookie = name + "=" + encodeURIComponent(value) + ";expires=" + d.toUTCString() + ";path=/";
+}
+function getCookie(name) {
+  const cname = name + "=";
+  const decoded = decodeURIComponent(document.cookie);
+  const ca = decoded.split(';');
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i].trim();
+    if (c.indexOf(cname) === 0) return c.substring(cname.length);
+  }
+  return null;
+}
+
+let progress = { points: 0, level: 1 };
+function loadProgress() {
+  const saved = getCookie("mathOlympicsProgress");
+  if (saved) {
+    try { progress = JSON.parse(saved); } catch(e) {}
+  }
+  updateProgressDisplay();
+}
+function saveProgress() {
+  setCookie("mathOlympicsProgress", JSON.stringify(progress));
+  updateProgressDisplay();
+}
+function updateProgressDisplay() {
+  const text = `Level ${progress.level} · ${progress.points} points`;
+  document.getElementById("headerStats").textContent = text;
+  document.getElementById("progressDisplay").textContent = text;
+}
+
+// Question generators
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function gcd(a, b) {
+  return b === 0 ? a : gcd(b, a % b);
+}
+
+function generateComputation(grade, level) {
+  const difficulty = grade + level - 1;
+  const q = [];
+  for (let i = 0; i < 20; i++) {
+    const type = randInt(1, 4);
+    let problem = "", answer = 0;
+    if (type === 1) { // Addition / Subtraction
+      const a = randInt(10 * difficulty, 100 * difficulty);
+      const b = randInt(10 * difficulty, 50 * difficulty);
+      if (Math.random() > 0.4) {
+        problem = `${a} + ${b}`;
+        answer = a + b;
+      } else {
+        problem = `${a + b} - ${b}`;
+        answer = a;
+      }
+    } else if (type === 2) { // Multiplication
+      const a = randInt(2, Math.min(12 + level, 20));
+      const b = randInt(2, Math.min(12 + difficulty, 25));
+      problem = `${a} × ${b}`;
+      answer = a * b;
+    } else if (type === 3 && grade >= 4) { // Fractions (simple)
+      const n1 = randInt(1, 8), d1 = randInt(2, 9);
+      const n2 = randInt(1, 8), d2 = randInt(2, 9);
+      const g = gcd(n1 * d2 + n2 * d1, d1 * d2);
+      problem = `${n1}/${d1} + ${n2}/${d2}`;
+      answer = `${(n1*d2 + n2*d1)/g}/${(d1*d2)/g}`;
+    } else if (type === 4 && grade >= 5) { // Decimals
+      const a = (randInt(10, 50 * difficulty) / 10).toFixed(1);
+      const b = (randInt(10, 30 * difficulty) / 10).toFixed(1);
+      problem = `${a} + ${b}`;
+      answer = (parseFloat(a) + parseFloat(b)).toFixed(1);
+    } else {
+      // Fallback
+      const a = randInt(5, 20 + difficulty);
+      const b = randInt(2, 10);
+      problem = `${a} × ${b}`;
+      answer = a * b;
+    }
+    q.push({ text: problem + " = ?", answer: String(answer).replace(/\s/g, "") });
+  }
+  return q;
+}
+
+function generateReasoning(grade, level) {
+  const difficulty = grade + level - 1;
+  const q = [];
+  for (let i = 0; i < 20; i++) {
+    const type = randInt(1, 5);
+    let text = "", answer = "";
+    if (type === 1) { // Sequence / pattern
+      const start = randInt(1, 5);
+      const step = randInt(2, 4 + level);
+      const seq = [];
+      for (let j = 0; j < 5; j++) seq.push(start + j * step);
+      text = `Find the next number: ${seq.join(", ")}, ___`;
+      answer = String(start + 5 * step);
+    } else if (type === 2) { // Word problem - total
+      const a = randInt(10, 30 + difficulty * 5);
+      const b = randInt(5, 20 + difficulty * 3);
+      text = `There are ${a} books on one shelf and ${b} on another. How many books are there in total?`;
+      answer = String(a + b);
+    } else if (type === 3 && grade >= 4) { // Difference / comparison
+      const larger = randInt(20, 50 + difficulty * 5);
+      const diff = randInt(5, 15 + level);
+      text = `One number is ${diff} more than another. Their sum is ${larger * 2 + diff}. What is the smaller number?`;
+      answer = String(larger);
+    } else if (type === 4) { // Multi-step
+      const x = randInt(3, 8 + level);
+      const y = randInt(2, 6);
+      text = `A number is multiplied by ${x}, then ${y} is added. The result is ${x * 5 + y}. What was the original number?`;
+      answer = "5";
+    } else { // Simple average or percent-like
+      const nums = [randInt(10,30), randInt(10,30), randInt(10,30)];
+      const sum = nums.reduce((a,b)=>a+b,0);
+      text = `What is the average of ${nums.join(", ")}?`;
+      answer = String(Math.round(sum / 3));
+    }
+    q.push({ text, answer: String(answer).replace(/\s/g, "") });
+  }
+  return q;
+}
+
+let currentQuestions = [];
+let timerInterval = null;
+let timeLeft = 720; // 12 minutes
+
+function startExam() {
+  const grade = parseInt(document.getElementById("gradeSelect").value);
+  const category = document.getElementById("categorySelect").value;
+  currentQuestions = category === "computation"
+    ? generateComputation(grade, progress.level)
+    : generateReasoning(grade, progress.level);
+
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  currentQuestions.forEach((q, idx) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `
+      <div class="question-num">Question ${idx + 1}</div>
+      <div>${q.text}</div>
+      <input type="text" class="answer-input" data-index="${idx}" placeholder="Your answer">
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById("setupCard").classList.add("hidden");
+  document.getElementById("examCard").classList.remove("hidden");
+  document.getElementById("resultsCard").classList.add("hidden");
+
+  timeLeft = 720;
+  updateTimer();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById("timer").textContent = `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+function submitExam() {
+  if (timerInterval) clearInterval(timerInterval);
+  let correct = 0;
+  const inputs = document.querySelectorAll(".answer-input");
+  const review = document.getElementById("reviewContainer");
+  review.innerHTML = "<h3>Review</h3>";
+
+  inputs.forEach(input => {
+    const idx = parseInt(input.dataset.index);
+    const userAns = input.value.trim().replace(/\s/g, "");
+    const correctAns = currentQuestions[idx].answer;
+    const isCorrect = userAns === correctAns;
+    if (isCorrect) correct++;
+    const p = document.createElement("p");
+    p.innerHTML = `<strong>Q${idx+1}:</strong> ${currentQuestions[idx].text}<br>
+      Your answer: ${userAns || "(blank)"} &nbsp;|&nbsp; Correct: ${correctAns}
+      <span class="${isCorrect ? "correct" : "incorrect"}">${isCorrect ? "✓" : "✗"}</span>`;
+    review.appendChild(p);
+  });
+
+  const pointsEarned = correct;
+  progress.points += pointsEarned;
+  const oldLevel = progress.level;
+  // Level up every 100 points (adjustable)
+  progress.level = Math.floor(progress.points / 100) + 1;
+  saveProgress();
+
+  document.getElementById("scoreDisplay").textContent = `${correct} / 20`;
+  document.getElementById("pointsEarned").textContent = `You earned ${pointsEarned} points.`;
+  const levelMsg = document.getElementById("levelUpMsg");
+  if (progress.level > oldLevel) {
+    levelMsg.textContent = `🎉 Level up! You are now Level ${progress.level}. Questions will be more challenging.`;
+    levelMsg.style.color = "#2e7d32";
+  } else {
+    levelMsg.textContent = `Current level: ${progress.level}`;
+    levelMsg.style.color = "";
+  }
+
+  document.getElementById("examCard").classList.add("hidden");
+  document.getElementById("resultsCard").classList.remove("hidden");
+}
+
+function resetProgress() {
+  if (confirm("Reset all points and level? This cannot be undone.")) {
+    progress = { points: 0, level: 1 };
+    saveProgress();
+  }
+}
+
+// Event listeners
+document.getElementById("beginBtn").addEventListener("click", startExam);
+document.getElementById("submitBtn").addEventListener("click", submitExam);
+document.getElementById("retryBtn").addEventListener("click", () => {
+  document.getElementById("resultsCard").classList.add("hidden");
+  document.getElementById("setupCard").classList.remove("hidden");
+});
+document.getElementById("resetBtn").addEventListener("click", resetProgress);
+
+// Init
+loadProgress();
+</script>
+</body>
+</html>

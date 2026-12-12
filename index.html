@@ -704,9 +704,11 @@ function checkAnswer(input) {
   if (isCorrect) {
     fb.innerHTML = '<span class="correct">✓ Correct!</span>';
     dot.className = "status-dot correct";
+    input.disabled = true;
   } else {
     fb.innerHTML = '<span class="incorrect">✗ Not quite — correct answer is ' + correctAns + '</span>';
     dot.className = "status-dot wrong";
+    input.disabled = true;
   }
 }
 
